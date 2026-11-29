@@ -17,3 +17,73 @@ services:
       - --conf
       - "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog"
       - /app/ingestion/batch/load_opensky_history.py
+  
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  collector:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - .:/app:ro
+    depends_on:
+      - kafka
+    command:
+      - sh
+      - -c
+      - pip install --no-cache-dir confluent-kafka==2.8.0 && python -u ingestion/streaming/collect_opensky.py
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: aerowatch
+      POSTGRES_USER: aerowatch
+      POSTGRES_PASSWORD: aerowatch_local_dev
+    command: ["postgres", "-c", "wal_level=logical"]
+
+  
+  connect:
+    image: quay.io/debezium/connect:3.3
+    depends_on:
+      - kafka
+      - postgres
+    ports:
+      - "127.0.0.1:8083:8083"
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: aerowatch-connect
+      CONFIG_STORAGE_TOPIC: aerowatch-connect-configs
+      OFFSET_STORAGE_TOPIC: aerowatch-connect-offsets
+      STATUS_STORAGE_TOPIC: aerowatch-connect-status
+      CONFIG_STORAGE_REPLICATION_FACTOR: "1"
+      OFFSET_STORAGE_REPLICATION_FACTOR: "1"
+      STATUS_STORAGE_REPLICATION_FACTOR: "1"
+
+  flink-jobmanager:
+    image: flink:1.20-java17
+    command: jobmanager
+    ports:
+      - "127.0.0.1:8081:8081"
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+
+  flink-taskmanager:
+    image: flink:1.20-java17
+    command: taskmanager
+    depends_on:
+      - flink-jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 2
