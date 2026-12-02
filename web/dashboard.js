@@ -7,6 +7,22 @@ const clock = value => value == null
     ? 'Indisponible'
     : new Date(value * 1000).toISOString().slice(11, 19) + ' UTC';
 
+const MAX_GAP_SECONDS = 15 * 60;
+function splitTrack(points) {
+    const segments = [];
+    let segment = [];
+    for (const point of points) {
+        const previous = segment[segment.length - 1];
+        if (previous && point.position_time - previous.position_time > MAX_GAP_SECONDS) {
+            segments.push(segment);
+            segment = [];
+        }
+        segment.push(point);
+    }
+    if (segment.length) segments.push(segment);
+    return segments.filter(segment => segment.length > 1);
+}
+
 async function start() {
     const response = await fetch('../data/delta/exports/dashboard.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('Export introuvable. Lance le script export_dashboard.py.');
@@ -36,6 +52,12 @@ async function start() {
         mapElement.textContent = 'La carte nécessite une connexion Internet.';
     }
 
+    const tracks = map && L.layerGroup().addTo(map);
+    const palette = ['#047e70', '#a73a06', '#684ac7', '#1e63b7', '#a12863', '#637d00'];
+    const colors = new Map(data.aircraft.map((row, index) => [
+        row.icao24,
+        index < palette.length ? palette[index] : `hsl(${Math.round(index * 137.508) % 360} 72% 37%)`
+    ]));
     let selected = null;
     const hasPosition = row => Number.isFinite(row.latitude) && Number.isFinite(row.longitude)
         && Math.abs(row.latitude) <= 90 && Math.abs(row.longitude) <= 180;
@@ -47,6 +69,13 @@ async function start() {
     }
     function recenter() {
         const points = filtered().filter(hasPosition).map(row => [row.latitude, row.longitude]);
+        if (byId('show-tracks').checked) {
+            for (const row of filtered()) {
+                for (const part of splitTrack((row.track || []).filter(hasPosition))) {
+                    points.push(...part.map(point => [point.latitude, point.longitude]));
+                }
+            }
+        }
         if (map && points.length) map.fitBounds(points, { padding: [35, 35], maxZoom: 7 });
     }
     function select(row, center = false) {
@@ -62,10 +91,25 @@ async function start() {
         list.replaceChildren();
         details.replaceChildren();
         markers?.clearLayers();
+        tracks?.clearLayers();
         const rows = filtered();
         if (selected && !rows.includes(selected)) selected = null;
+        let visibleTracks = 0;
         for (const row of rows) {
             const label = row.callsign || row.icao24;
+            const color = colors.get(row.icao24);
+            const segments = splitTrack((row.track || []).filter(hasPosition));
+            if (segments.length) visibleTracks++;
+            if (map && byId('show-tracks').checked) {
+                for (const segment of segments) {
+                    const tooltip = document.createElement('span');
+                    tooltip.textContent = label;
+                    L.polyline(segment.map(point => [point.latitude, point.longitude]), {
+                        color, weight: row === selected ? 5 : 3,
+                        opacity: selected && row !== selected ? 0.25 : 0.9
+                    }).addTo(tracks).bindTooltip(tooltip).on('click', () => select(row));
+                }
+            }
             if (map && hasPosition(row)) {
                 L.marker([row.latitude, row.longitude], {
                     title: label,
@@ -74,24 +118,42 @@ async function start() {
                         html: '✈',
                         iconSize: [28, 28]
                     })
-                }).addTo(markers).on('click', () => select(row));
+                }).addTo(markers).on('click', () => select(row)).getElement().style.setProperty('--track-color', color);
             }
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'flight';
-            button.textContent = label + ' · ' + row.icao24 + ' · ' + display(row.vitesse_m_s, ' m/s');
+            button.style.setProperty('--track-color', color);
+            button.setAttribute('aria-current', String(row === selected));
+            const swatch = document.createElement('i');
+            swatch.className = 'swatch';
+            const name = document.createElement('strong');
+            name.textContent = label;
+            const id = document.createElement('small');
+            id.textContent = row.icao24;
+            const speed = document.createElement('span');
+            speed.textContent = display(row.vitesse_m_s, ' m/s');
+            button.append(swatch, name, id, speed);
             button.addEventListener('click', () => select(row, true));
             list.append(button);
         }
+        byId('track-status').textContent = !byId('show-tracks').checked
+            ? 'Trajectoires masquées.'
+            : visibleTracks
+                ? `${visibleTracks} appareil(s) avec une trajectoire. Les écarts de plus de 15 minutes coupent la ligne.`
+                : 'Aucune trajectoire à tracer pour les relevés affichés.';
         list.hidden = Boolean(selected);
         if (!rows.length) list.textContent = 'Aucun appareil trouvé.';
         if (!selected) return;
 
         const title = document.createElement('h3');
         title.textContent = selected.callsign || selected.icao24;
+        title.className = 'selection-title';
+        title.style.setProperty('--track-color', colors.get(selected.icao24));
         const fields = document.createElement('dl');
         for (const [label, value] of [
             ['ICAO24', selected.icao24],
+            ['Positions enregistrées', String(selected.track?.length ?? 1)],
             ['Relevé', clock(selected.position_time)],
             ['Latitude', display(selected.latitude, '°')],
             ['Longitude', display(selected.longitude, '°')],
@@ -114,6 +176,7 @@ async function start() {
     }
 
     byId('search').addEventListener('input', renderAircraft);
+    byId('show-tracks').addEventListener('change', renderAircraft);
     byId('recenter').disabled = !map;
     byId('recenter').addEventListener('click', recenter);
     renderAircraft();

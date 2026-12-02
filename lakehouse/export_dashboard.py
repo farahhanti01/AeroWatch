@@ -37,6 +37,13 @@ try:
         .orderBy("icao24")
     )
 
+    trajectories = observations.groupBy("icao24").agg(
+        F.sort_array(F.collect_list(F.struct(
+            "position_time", "latitude", "longitude"
+        ))).alias("track")
+    )
+    aircraft = aircraft.join(trajectories, "icao24").orderBy("icao24")
+
     gold = spark.read.format("delta").load(f"{base}/gold/opensky_hourly_kpis")
     hourly = (
         gold.where(F.to_date("heure_utc") == F.lit(args.day))
@@ -50,7 +57,7 @@ try:
     document = {
         "day": args.day.isoformat(),
         "summary": summary,
-        "aircraft": [row.asDict() for row in aircraft.collect()],
+        "aircraft": [row.asDict(recursive=True) for row in aircraft.collect()],
         "hourly": hourly_rows,
     }
     destination = Path(f"{base}/exports/dashboard.json")
