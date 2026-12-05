@@ -42,7 +42,9 @@ services:
       - sh
       - -c
       - pip install --no-cache-dir confluent-kafka==2.8.0 && python -u ingestion/streaming/collect_opensky.py
-
+    environment:
+      OPENSKY_INTERVAL_SECONDS: "${OPENSKY_INTERVAL_SECONDS:-300}"
+      OPENSKY_URL: "${OPENSKY_URL:-}"
   postgres:
     image: postgres:16
     environment:

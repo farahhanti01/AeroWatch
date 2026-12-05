@@ -35,7 +35,7 @@ try:
         .format("delta")
         .outputMode("append")
         .option("checkpointLocation", checkpoint_path)
-        .trigger(availableNow=True)
+        .trigger(processingTime="10 seconds")
         .start(bronze_path)
     )
     query.awaitTermination()
