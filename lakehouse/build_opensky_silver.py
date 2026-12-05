@@ -1,5 +1,4 @@
-from pyspark.sql import SparkSession
-
+from pyspark.sql import SparkSession, Window, functions as F
 spark = (
     SparkSession.builder
     .appName("AeroWatch - Silver commune")
@@ -13,6 +12,16 @@ base = "/app/data/delta/silver"
 try:
     historique = spark.read.format("delta").load(f"{base}/opensky_history")
     flux = spark.read.format("delta").load(f"{base}/opensky_stream")
+
+    ordre_flux = Window.partitionBy("icao24", "position_time").orderBy(
+        F.col("offset").desc()
+    )
+
+    flux = (
+        flux.withColumn("rang", F.row_number().over(ordre_flux))
+        .filter(F.col("rang") == 1)
+        .drop("rang")
+    )
 
     colonnes_communes = [
         "icao24", "position_time", "position_at", "longitude", "latitude"
