@@ -1,4 +1,8 @@
+import sys
+
 from pyspark.sql import SparkSession, Window, functions as F
+
+
 spark = (
     SparkSession.builder
     .appName("AeroWatch - Silver commune")
@@ -8,15 +12,15 @@ spark = (
 spark.sparkContext.setLogLevel("WARN")
 
 base = "/app/data/delta/silver"
+cle = ["icao24", "position_time"]
+test_reconciliation = "--test-reconciliation" in sys.argv
 
 try:
     historique = spark.read.format("delta").load(f"{base}/opensky_history")
     flux = spark.read.format("delta").load(f"{base}/opensky_stream")
 
-    ordre_flux = Window.partitionBy("icao24", "position_time").orderBy(
-        F.col("offset").desc()
-    )
-
+    # Le flux de démonstration utilise une seule partition Kafka.
+    ordre_flux = Window.partitionBy(*cle).orderBy(F.col("offset").desc())
     flux = (
         flux.withColumn("rang", F.row_number().over(ordre_flux))
         .filter(F.col("rang") == 1)
@@ -43,20 +47,37 @@ try:
         "'flux' AS source",
     )
 
+    if test_reconciliation:
+        # Une même observation dans les deux sources, avec une vitesse côté flux.
+        historique = historique.limit(1).cache()
+        flux = (
+            historique.withColumn("source", F.lit("flux"))
+            .withColumn("vitesse_m_s", F.lit(230.0))
+        )
+
     observations_brutes = historique.unionByName(flux)
-    observations = observations_brutes.dropDuplicates()
 
-    cles_repetees = (
-        observations.groupBy("icao24", "position_time")
-        .count()
-        .filter("count > 1")
+    # Garder les lignes historiques dont la clé est absente du flux.
+    historique_sans_chevauchement = historique.join(
+        flux.select(*cle), on=cle, how="left_anti"
     )
+    observations = historique_sans_chevauchement.unionByName(flux).dropDuplicates()
 
+    cles_repetees = observations.groupBy(*cle).count().filter("count > 1")
     if cles_repetees.take(1):
         cles_repetees.show(5, truncate=False)
         raise ValueError("Des observations différentes partagent la même clé.")
 
-    print(f"Lignes en double retirées : {observations_brutes.count() - observations.count()}")
+    if test_reconciliation:
+        lignes = observations.select("source", "vitesse_m_s").collect()
+        if len(lignes) != 1 or lignes[0].source != "flux" or lignes[0].vitesse_m_s != 230.0:
+            raise ValueError("Le test de réconciliation a échoué.")
+
+        print("Test réussi : deux observations en entrée, une seule conservée depuis le flux.")
+        sys.exit(0)
+
+    lignes_retirees = observations_brutes.count() - observations.count()
+    print(f"Lignes retirées lors de la consolidation : {lignes_retirees}")
 
     output_path = f"{base}/opensky_observations"
     observations.write.format("delta").mode("overwrite").save(output_path)
@@ -65,30 +86,7 @@ try:
     resultat.groupBy("source").count().orderBy("source").show()
     print(f"Total Silver : {resultat.count()}")
 
-    doublons = (
-        resultat.groupBy("icao24", "position_time")
-        .count()
-        .filter("count > 1")
-    )
-    from pyspark.sql import functions as F
-
-    comparaison = (
-        resultat.groupBy("icao24", "position_time")
-        .agg(
-            F.count("*").alias("nb_lignes"),
-            F.countDistinct("longitude", "latitude").alias("nb_positions"),
-            F.sort_array(F.collect_set("source")).alias("sources"),
-        )
-        .filter("nb_lignes > 1")
-    )
-
-    comparaison.groupBy("nb_positions", "sources").agg(
-        F.count("*").alias("nb_cles"),
-        F.sum(F.col("nb_lignes") - 1).alias("lignes_en_plus"),
-    ).show(truncate=False)
-
-    comparaison.filter("nb_positions > 1").show(5, truncate=False)
+    doublons = resultat.groupBy(*cle).count().filter("count > 1")
     print(f"Nombre de clés répétées : {doublons.count()}")
-    doublons.orderBy("count", ascending=False).show(10, truncate=False)
 finally:
     spark.stop()
