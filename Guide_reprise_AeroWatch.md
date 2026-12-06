@@ -1,6 +1,6 @@
 # Guide de reprise AeroWatch
 
-**Équipe** · Farah HANTI, Mohammed ESSOULAIMANI et Ahmed MASBAH  
+**Équipe** · Farah HANTI, Mohammed Soulimani et Ahmed MASBAH  
 **Point de reprise** · 6 décembre 2026  
 **Périmètre** · Lakehouse OpenSky, qualité des données, alertes et orchestration Airflow.
 
