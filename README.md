@@ -70,7 +70,7 @@ Le démarrage local est prévu avec **Docker et Docker Compose**. Les commandes 
 ## Équipe
 
 - Farah **HANTI**
-- Mohammed **SOULAIMANI**
+- Mohammed **SOLIMANI**
 - Ahmed **MASBAH**
 
 ## Sources des données
