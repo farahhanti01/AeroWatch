@@ -1,5 +1,5 @@
 from pyspark.sql import functions as F
-
+from pathlib import Path
 from pyspark.sql import SparkSession
 
 spark = SparkSession.builder.appName("AeroWatch - Aperçu Silver").config("spark.sql.session.timeZone", "UTC").getOrCreate()
@@ -19,6 +19,7 @@ try:
         "try_cast(get_json_object(payload, '$.state[6]') AS DOUBLE) AS latitude",
         "try_cast(get_json_object(payload, '$.state[7]') AS DOUBLE) AS altitude_m",
         "try_cast(get_json_object(payload, '$.state[9]') AS DOUBLE) AS vitesse_m_s",
+        "try_cast(get_json_object(payload, '$.state[10]') AS DOUBLE) AS cap_deg",
     )
 
     controle = (
@@ -47,15 +48,22 @@ try:
     silver = controle.filter(F.col("motif_rejet").isNull()).drop("motif_rejet")
     rejets = controle.filter(F.col("motif_rejet").isNotNull())
 
-    silver.write.format("delta").mode("overwrite").save(
+    silver.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(
         "/app/data/delta/silver/opensky_stream"
     )
-    rejets.write.format("delta").mode("overwrite").save(
+    rejets.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(
         "/app/data/delta/quarantine/opensky_stream"
     )
 
     print(f"Observations valides : {silver.count()}")
-    print(f"Observations rejetées : {rejets.count()}")
+    nombre_rejets = rejets.count()
+    print(f"Observations rejetées : {nombre_rejets}")
+
+    fichier = Path("/app/data/delta/exports/stream_rejects.txt")
+    fichier.parent.mkdir(parents=True, exist_ok=True)
+    temporaire = fichier.with_suffix(".tmp")
+    temporaire.write_text(f"{nombre_rejets}\n", encoding="utf-8")
+    temporaire.replace(fichier)
     silver.orderBy("offset").show(5, truncate=False)
 finally:
     spark.stop()

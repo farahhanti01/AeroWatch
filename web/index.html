@@ -28,7 +28,11 @@ button,input{font:inherit;color:inherit;background:#15243a;border:1px solid var(
 <section class="panel"><div class="heading"><h2>Appareils observés</h2><small>Vitesse au sol</small></div><div class="tools"><input id="search" placeholder="Indicatif ou ICAO24" aria-label="Rechercher un appareil"></div><div class="aircraft" id="aircraft"></div><div id="details"></div><p class="hint">Sélectionne un appareil dans la liste ou sur la carte pour suivre sa trace.</p></section>
 </div>
 <section class="panel chart"><div class="heading"><h2>Appareils distincts par heure</h2><small>Delta Gold · UTC</small></div><div id="hourly"></div></section><p class="foot" id="status" role="status">Chargement des données…</p>
+<section class="panel chart">
+    <div class="heading"><h2>Segment atypique à examiner</h2></div>
+    <p class="hint" id="atypical-segment"></p>
+</section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="dashboard.js" defer></script>
+<script src="dashboard.js?v=sprint5" defer></script>
 </body></html>

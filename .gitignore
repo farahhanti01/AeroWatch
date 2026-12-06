@@ -6,3 +6,4 @@ data/raw/
 data/delta/
 checkpoints/
 data/replay/
+data/mlflow/

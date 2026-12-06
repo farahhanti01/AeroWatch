@@ -27,12 +27,15 @@ async function start() {
     const response = await fetch('../data/delta/exports/dashboard.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('Export introuvable. Lance le script export_dashboard.py.');
     const data = await response.json();
-
+    
     byId('date').textContent = 'Observations du ' + data.day + ' (UTC)';
     byId('aircraft-count').textContent = display(data.summary.aircraft);
     byId('position-count').textContent = display(data.summary.positions);
     byId('latest').textContent = clock(data.summary.latest);
-
+    const segment = data.segment_atypique;
+    byId('atypical-segment').textContent = segment
+        ? `Appareil ${segment.icao24} · Fin à ${segment.fin_utc} UTC · Score ${display(segment.score_atypicite)}`
+        : 'Aucun segment noté pour cette journée.';
     const mapElement = byId('map');
     const map = window.L ? L.map(mapElement, { scrollWheelZoom: false }).setView([32, -7], 5) : null;
     const markers = map && L.layerGroup().addTo(map);

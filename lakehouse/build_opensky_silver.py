@@ -36,6 +36,7 @@ try:
         "CAST(NULL AS STRING) AS callsign",
         "CAST(NULL AS DOUBLE) AS altitude_m",
         "CAST(NULL AS DOUBLE) AS vitesse_m_s",
+        "CAST(NULL AS DOUBLE) AS cap_deg",
         "'historique' AS source",
     )
 
@@ -44,6 +45,7 @@ try:
         "callsign",
         "altitude_m",
         "vitesse_m_s",
+        "cap_deg",
         "'flux' AS source",
     )
 
@@ -80,7 +82,7 @@ try:
     print(f"Lignes retirées lors de la consolidation : {lignes_retirees}")
 
     output_path = f"{base}/opensky_observations"
-    observations.write.format("delta").mode("overwrite").save(output_path)
+    observations.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(output_path)
 
     resultat = spark.read.format("delta").load(output_path)
     resultat.groupBy("source").count().orderBy("source").show()

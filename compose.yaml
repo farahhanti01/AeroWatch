@@ -41,7 +41,7 @@ services:
     command:
       - sh
       - -c
-      - pip install --no-cache-dir confluent-kafka==2.8.0 && python -u ingestion/streaming/collect_opensky.py
+      -  pip install --no-cache-dir confluent-kafka==2.8.0 prometheus-client==0.21.1 && python -u ingestion/streaming/collect_opensky.py
     environment:
       OPENSKY_INTERVAL_SECONDS: "${OPENSKY_INTERVAL_SECONDS:-300}"
       OPENSKY_URL: "${OPENSKY_URL:-}"
@@ -89,3 +89,35 @@ services:
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: flink-jobmanager
         taskmanager.numberOfTaskSlots: 2
+
+  airflow:
+    build:
+      context: ./airflow
+    command: standalone
+    ports:
+      - "127.0.0.1:8082:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__DAGS_FOLDER: /app/airflow/dags
+    volumes:
+      - .:/app
+      - airflow_state:/opt/airflow
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - prometheus_data:/prometheus
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+volumes:
+  airflow_state: {}
+  prometheus_data: {}
+  grafana_data: {}

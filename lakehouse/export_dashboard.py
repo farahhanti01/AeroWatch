@@ -54,11 +54,31 @@ try:
     if sum(row["nb_positions"] for row in hourly_rows) != summary["positions"]:
         raise RuntimeError("Silver et Gold diffèrent pour cette date. Recalcule Gold.")
 
+        segment_atypique = None
+    scores_path = f"{base}/gold/opensky_trajectory_scores"
+
+    if Path(scores_path, "_delta_log").is_dir():
+        meilleur_segment = (
+            spark.read.format("delta").load(scores_path)
+            .filter(F.to_date("fin_utc") == F.lit(args.day))
+            .orderBy(F.col("score_atypicite").desc(), "fin_utc", "icao24")
+            .select(
+                "icao24",
+                F.date_format("fin_utc", "HH:mm:ss").alias("fin_utc"),
+                "score_atypicite",
+            )
+            .first()
+        )
+
+        if meilleur_segment is not None:
+            segment_atypique = meilleur_segment.asDict()
+
     document = {
         "day": args.day.isoformat(),
         "summary": summary,
         "aircraft": [row.asDict(recursive=True) for row in aircraft.collect()],
         "hourly": hourly_rows,
+        "segment_atypique": segment_atypique,
     }
     destination = Path(f"{base}/exports/dashboard.json")
     destination.parent.mkdir(parents=True, exist_ok=True)
