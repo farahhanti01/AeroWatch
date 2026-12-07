@@ -118,17 +118,29 @@ $message = @{ time = $reponse.time; state = $reponse.states[0] } | ConvertTo-Jso
 $message | docker compose exec -T kafka /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka:9092 --topic opensky.states.raw
 ```
 
-### Publier avec Python et lire avec Spark
+### Démarrer la collecte et le traitement automatiques
 
+Si un job Spark lit déjà Kafka dans un terminal, l’arrêter avant de lancer le service `spark-stream`. Les deux lecteurs utiliseraient le même checkpoint.
+
+```powershell
+$env:AEROWATCH_DAG_SCHEDULE = '*/30 * * * *'
+docker compose up -d --build kafka collector spark-stream airflow
+docker compose logs --tail=30 collector spark-stream
 ```
-docker compose run --rm collector
-docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic opensky.states.raw --from-beginning --max-messages 1 --timeout-ms 15000
-docker compose run --rm spark @sparkCommon --packages "$deltaPackage,$kafkaPackage" /app/ingestion/streaming/load_opensky_stream.py
+
+Attendre une publication confirmée dans les logs du collecteur. Spark traite les nouveaux messages vers `data/delta/bronze/opensky_stream/` avec le checkpoint `checkpoints/opensky_stream/`. Conserver la table et le checkpoint ensemble lors des redémarrages. Le collecteur se relance toutes les 300 secondes par défaut. Le réglage `OPENSKY_INTERVAL_SECONDS` permet de modifier cet intervalle.
+
+Pour automatiser Silver, Gold et l’export, charger l’historique Bronze une première fois comme décrit en section 2, puis activer le DAG `aerowatch_lakehouse` dans Airflow. Le réglage ci-dessus lance un run toutes les 30 minutes. Sans `AEROWATCH_DAG_SCHEDULE`, le DAG reste manuel. Le paramètre `jour_export` permet de choisir une autre date UTC lors d’un déclenchement manuel.
+
+### Voir les dernières positions sur la carte
+
+Depuis la racine du dépôt, ouvrir un second terminal et lancer le serveur web local si nécessaire.
+
+```powershell
+py -m http.server 5500 --bind 127.0.0.1
 ```
 
-Le service `collector` lance `ingestion/streaming/collect_opensky.py` une fois. Comparer le nombre d’observations OpenSky au nombre de messages confirmés par Kafka. Le lecteur Spark enregistre le JSON brut et les métadonnées Kafka dans `data/delta/bronze/opensky_stream/`, puis s’arrête grâce à `availableNow`.
-
-Relancer **uniquement** la dernière commande pour vérifier la reprise. Garder le même topic, la même table et le même checkpoint `checkpoints/opensky_stream/`. Sans nouvel envoi, le total doit rester stable. Le test initial est passé de **25 à 25**. Le compteur porte sur les messages traités. Une relance du collecteur peut ajouter de nouveaux messages.
+Ouvrir [la carte AeroWatch](http://127.0.0.1:5500/web/) et cocher **Positions récentes**. La page vérifie le fichier `data/delta/live/positions.json` toutes les 15 secondes. Le collecteur le renouvelle à chaque collecte publiée dans Kafka. Le déplacement visible dépend de l’arrivée de nouvelles positions pour les mêmes appareils. Les indicateurs statistiques restent associés à l’instantané Airflow chargé à l’ouverture de la page.
 
 ## 4. Reconstruire Silver et contrôler la qualité
 
