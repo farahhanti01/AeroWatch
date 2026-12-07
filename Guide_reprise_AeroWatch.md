@@ -132,15 +132,40 @@ Attendre une publication confirmée dans les logs du collecteur. Spark traite le
 
 Pour automatiser Silver, Gold et l’export, charger l’historique Bronze une première fois comme décrit en section 2, puis activer le DAG `aerowatch_lakehouse` dans Airflow. Le réglage ci-dessus lance un run toutes les 30 minutes. Sans `AEROWATCH_DAG_SCHEDULE`, le DAG reste manuel. Le paramètre `jour_export` permet de choisir une autre date UTC lors d’un déclenchement manuel.
 
-### Voir les dernières positions sur la carte
+### Ouvrir la carte AeroWatch
 
-Depuis la racine du dépôt, ouvrir un second terminal et lancer le serveur web local si nécessaire.
+Pour tester les **positions récentes**, démarrer Kafka et le collecteur depuis la racine du dépôt.
 
 ```powershell
-py -m http.server 5500 --bind 127.0.0.1
+docker compose up -d kafka collector
+docker compose logs --tail=20 collector
 ```
 
-Ouvrir [la carte AeroWatch](http://127.0.0.1:5500/web/) et cocher **Positions récentes**. La page vérifie le fichier `data/delta/live/positions.json` toutes les 15 secondes. Le collecteur le renouvelle à chaque collecte publiée dans Kafka. Le déplacement visible dépend de l’arrivée de nouvelles positions pour les mêmes appareils. Les indicateurs statistiques restent associés à l’instantané Airflow chargé à l’ouverture de la page.
+Attendre un message `Messages confirmés par Kafka` avec un total supérieur à zéro. Dans un second terminal PowerShell, à la racine du dépôt, lancer le serveur web et laisser le terminal ouvert.
+
+```powershell
+py -m http.server 8765 --bind 127.0.0.1
+```
+
+Ouvrir [la carte AeroWatch](http://127.0.0.1:8765/web/).
+
+- **Positions récentes cochée** · La carte lit `data/delta/live/positions.json` toutes les 15 secondes. Le collecteur renouvelle ce fichier après chaque publication réussie dans Kafka. Observer l’heure **Dernière collecte** et les marqueurs sans recharger la page. Cette vue fonctionne dès que le collecteur publie.
+- **Positions récentes décochée** · La carte affiche les observations de l’instantané Airflow. Cocher **Trajectoires** pour afficher les segments enregistrés. Les indicateurs en haut de la page correspondent à la date UTC de cet instantané. Pour les actualiser, ouvrir de nouveau la page après un nouvel export Airflow.
+
+Pour une **courte démonstration**, passer de 300 à 30 secondes entre les collectes.
+
+```powershell
+$env:OPENSKY_INTERVAL_SECONDS = '30'
+docker compose up -d collector
+docker compose logs --tail=15 -f collector
+```
+
+Vérifier que les logs affichent `Prochaine collecte dans 30 secondes`. Après la démonstration, rétablir l’intervalle habituel.
+
+```powershell
+$env:OPENSKY_INTERVAL_SECONDS = '300'
+docker compose up -d collector
+```
 
 ## 4. Reconstruire Silver et contrôler la qualité
 
