@@ -24,18 +24,31 @@ function splitTrack(points) {
 }
 
 async function start() {
-    const response = await fetch('../data/delta/exports/dashboard.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Export introuvable. Lance le script export_dashboard.py.');
-    const data = await response.json();
-    
-    byId('date').textContent = 'Observations du ' + data.day + ' (UTC)';
-    byId('aircraft-count').textContent = display(data.summary.aircraft);
-    byId('position-count').textContent = display(data.summary.positions);
-    byId('latest').textContent = clock(data.summary.latest);
-    const segment = data.segment_atypique;
-    byId('atypical-segment').textContent = segment
-        ? `Appareil ${segment.icao24} · Fin à ${segment.fin_utc} UTC · Score ${display(segment.score_atypicite)}`
-        : 'Aucun segment noté pour cette journée.';
+    const liveMode = byId('show-live');
+    const liveStatus = byId('live-status');
+    const status = byId('status');
+    let data;
+    try {
+        const response = await fetch('../data/delta/exports/dashboard.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Instantané Airflow indisponible.');
+        data = await response.json();
+    } catch {
+        data = { aircraft: [], hourly: [] };
+        liveMode.checked = true;
+        status.textContent = 'Les indicateurs historiques seront disponibles après un export Airflow.';
+    }
+
+    if (data.summary) {
+        byId('date').textContent = 'Indicateurs du ' + data.day + ' (UTC)';
+        byId('aircraft-count').textContent = display(data.summary.aircraft);
+        byId('position-count').textContent = display(data.summary.positions);
+        byId('latest').textContent = clock(data.summary.latest);
+        const segment = data.segment_atypique;
+        byId('atypical-segment').textContent = segment
+            ? `Appareil ${segment.icao24} · Fin à ${segment.fin_utc} UTC · Score ${display(segment.score_atypicite)}`
+            : 'Aucun segment noté pour cette journée.';
+        status.textContent = '';
+    }
     const mapElement = byId('map');
     const map = window.L ? L.map(mapElement, { scrollWheelZoom: false }).setView([32, -7], 5) : null;
     const markers = map && L.layerGroup().addTo(map);
@@ -57,22 +70,32 @@ async function start() {
 
     const tracks = map && L.layerGroup().addTo(map);
     const palette = ['#047e70', '#a73a06', '#684ac7', '#1e63b7', '#a12863', '#637d00'];
-    const colors = new Map(data.aircraft.map((row, index) => [
-        row.icao24,
-        index < palette.length ? palette[index] : `hsl(${Math.round(index * 137.508) % 360} 72% 37%)`
-    ]));
+    const colors = new Map();
+    let liveAircraft = [];
+    let lastPublication = null;
+    function colorFor(icao24) {
+        if (!colors.has(icao24)) {
+            const index = colors.size;
+            colors.set(icao24, palette[index] ?? `hsl(${Math.round(index * 137.508) % 360} 72% 37%)`);
+        }
+        return colors.get(icao24);
+    }
+    function showTracks() {
+        return !liveMode.checked && byId('show-tracks').checked;
+    }
     let selected = null;
     const hasPosition = row => Number.isFinite(row.latitude) && Number.isFinite(row.longitude)
         && Math.abs(row.latitude) <= 90 && Math.abs(row.longitude) <= 180;
     function filtered() {
         const term = byId('search').value.trim().toLowerCase();
-        return data.aircraft.filter(row =>
+        const aircraft = liveMode.checked ? liveAircraft : data.aircraft;
+        return aircraft.filter(row =>
             row.icao24.toLowerCase().includes(term)
             || (row.callsign || '').toLowerCase().includes(term));
     }
     function recenter() {
         const points = filtered().filter(hasPosition).map(row => [row.latitude, row.longitude]);
-        if (byId('show-tracks').checked) {
+        if (showTracks()) {
             for (const row of filtered()) {
                 for (const part of splitTrack((row.track || []).filter(hasPosition))) {
                     points.push(...part.map(point => [point.latitude, point.longitude]));
@@ -100,10 +123,10 @@ async function start() {
         let visibleTracks = 0;
         for (const row of rows) {
             const label = row.callsign || row.icao24;
-            const color = colors.get(row.icao24);
+            const color = colorFor(row.icao24);
             const segments = splitTrack((row.track || []).filter(hasPosition));
             if (segments.length) visibleTracks++;
-            if (map && byId('show-tracks').checked) {
+            if (map && showTracks()) {
                 for (const segment of segments) {
                     const tooltip = document.createElement('span');
                     tooltip.textContent = label;
@@ -140,7 +163,8 @@ async function start() {
             button.addEventListener('click', () => select(row, true));
             list.append(button);
         }
-        byId('track-status').textContent = !byId('show-tracks').checked
+        byId('track-status').hidden = liveMode.checked;
+        byId('track-status').textContent = !showTracks()
             ? 'Trajectoires masquées.'
             : visibleTracks
                 ? `${visibleTracks} appareil(s) avec une trajectoire. Les écarts de plus de 15 minutes coupent la ligne.`
@@ -180,10 +204,48 @@ async function start() {
 
     byId('search').addEventListener('input', renderAircraft);
     byId('show-tracks').addEventListener('change', renderAircraft);
+    async function refreshLive() {
+        if (liveMode.checked) {
+            try {
+                const response = await fetch('../data/delta/live/positions.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Positions indisponibles.');
+                const snapshot = await response.json();
+                if (liveMode.checked) {
+                    const stale = Date.now() / 1000 - snapshot.publication_time > snapshot.interval_seconds * 2;
+                    liveStatus.textContent = `Dernière collecte à ${clock(snapshot.publication_time)} · ${snapshot.aircraft.length} appareil(s)`
+                        + (stale ? ' · Données anciennes' : '');
+                    if (snapshot.publication_time !== lastPublication) {
+                        const firstSnapshot = lastPublication === null;
+                        lastPublication = snapshot.publication_time;
+                        liveAircraft = snapshot.aircraft;
+                        selected = selected && liveAircraft.find(row => row.icao24 === selected.icao24);
+                        renderAircraft();
+                        if (firstSnapshot) recenter();
+                    }
+                }
+            } catch {
+                liveStatus.textContent = lastPublication === null
+                    ? 'En attente des positions OpenSky.'
+                    : `Dernière collecte à ${clock(lastPublication)} · Mise à jour indisponible`;
+            }
+        }
+        window.setTimeout(refreshLive, 15000);
+    }
+
+    function changeMapMode() {
+        selected = null;
+        liveStatus.hidden = !liveMode.checked;
+        byId('show-tracks').disabled = liveMode.checked;
+        if (liveMode.checked && lastPublication === null) liveStatus.textContent = 'En attente des positions OpenSky.';
+        renderAircraft();
+        recenter();
+    }
+
+    liveMode.addEventListener('change', changeMapMode);
     byId('recenter').disabled = !map;
     byId('recenter').addEventListener('click', recenter);
-    renderAircraft();
-    recenter();
+    changeMapMode();
+    refreshLive();
 
     const chart = byId('hourly');
     const max = Math.max(1, ...data.hourly.map(row => row.nb_appareils_distincts));
@@ -201,7 +263,6 @@ async function start() {
         chart.append(line);
     }
     if (!data.hourly.length) chart.textContent = 'Aucune observation pour cette journée.';
-    byId('status').textContent = '';
 }
 
 start().catch(error => { byId('status').textContent = error.message; });

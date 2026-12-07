@@ -118,17 +118,54 @@ $message = @{ time = $reponse.time; state = $reponse.states[0] } | ConvertTo-Jso
 $message | docker compose exec -T kafka /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka:9092 --topic opensky.states.raw
 ```
 
-### Publier avec Python et lire avec Spark
+### Démarrer la collecte et le traitement automatiques
 
+Si un job Spark lit déjà Kafka dans un terminal, l’arrêter avant de lancer le service `spark-stream`. Les deux lecteurs utiliseraient le même checkpoint.
+
+```powershell
+$env:AEROWATCH_DAG_SCHEDULE = '*/30 * * * *'
+docker compose up -d --build kafka collector spark-stream airflow
+docker compose logs --tail=30 collector spark-stream
 ```
-docker compose run --rm collector
-docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic opensky.states.raw --from-beginning --max-messages 1 --timeout-ms 15000
-docker compose run --rm spark @sparkCommon --packages "$deltaPackage,$kafkaPackage" /app/ingestion/streaming/load_opensky_stream.py
+
+Attendre une publication confirmée dans les logs du collecteur. Spark traite les nouveaux messages vers `data/delta/bronze/opensky_stream/` avec le checkpoint `checkpoints/opensky_stream/`. Conserver la table et le checkpoint ensemble lors des redémarrages. Le collecteur se relance toutes les 300 secondes par défaut. Le réglage `OPENSKY_INTERVAL_SECONDS` permet de modifier cet intervalle.
+
+Pour automatiser Silver, Gold et l’export, charger l’historique Bronze une première fois comme décrit en section 2, puis activer le DAG `aerowatch_lakehouse` dans Airflow. Le réglage ci-dessus lance un run toutes les 30 minutes. Sans `AEROWATCH_DAG_SCHEDULE`, le DAG reste manuel. Le paramètre `jour_export` permet de choisir une autre date UTC lors d’un déclenchement manuel.
+
+### Ouvrir la carte AeroWatch
+
+Pour tester les **positions récentes**, démarrer Kafka et le collecteur depuis la racine du dépôt.
+
+```powershell
+docker compose up -d kafka collector
+docker compose logs --tail=20 collector
 ```
 
-Le service `collector` lance `ingestion/streaming/collect_opensky.py` une fois. Comparer le nombre d’observations OpenSky au nombre de messages confirmés par Kafka. Le lecteur Spark enregistre le JSON brut et les métadonnées Kafka dans `data/delta/bronze/opensky_stream/`, puis s’arrête grâce à `availableNow`.
+Attendre un message `Messages confirmés par Kafka` avec un total supérieur à zéro. Dans un second terminal PowerShell, à la racine du dépôt, lancer le serveur web et laisser le terminal ouvert.
 
-Relancer **uniquement** la dernière commande pour vérifier la reprise. Garder le même topic, la même table et le même checkpoint `checkpoints/opensky_stream/`. Sans nouvel envoi, le total doit rester stable. Le test initial est passé de **25 à 25**. Le compteur porte sur les messages traités. Une relance du collecteur peut ajouter de nouveaux messages.
+```powershell
+py -m http.server 8765 --bind 127.0.0.1
+```
+
+Ouvrir [la carte AeroWatch](http://127.0.0.1:8765/web/).
+
+- **Positions récentes cochée** · La carte lit `data/delta/live/positions.json` toutes les 15 secondes. Le collecteur renouvelle ce fichier après chaque publication réussie dans Kafka. Observer l’heure **Dernière collecte** et les marqueurs sans recharger la page. Cette vue fonctionne dès que le collecteur publie.
+- **Positions récentes décochée** · La carte affiche les observations de l’instantané Airflow. Cocher **Trajectoires** pour afficher les segments enregistrés. Les indicateurs en haut de la page correspondent à la date UTC de cet instantané. Pour les actualiser, ouvrir de nouveau la page après un nouvel export Airflow.
+
+Pour une **courte démonstration**, passer de 300 à 30 secondes entre les collectes.
+
+```powershell
+$env:OPENSKY_INTERVAL_SECONDS = '30'
+docker compose up -d collector
+docker compose logs --tail=15 -f collector
+```
+
+Vérifier que les logs affichent `Prochaine collecte dans 30 secondes`. Après la démonstration, rétablir l’intervalle habituel.
+
+```powershell
+$env:OPENSKY_INTERVAL_SECONDS = '300'
+docker compose up -d collector
+```
 
 ## 4. Reconstruire Silver et contrôler la qualité
 

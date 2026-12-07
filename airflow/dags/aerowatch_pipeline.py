@@ -1,3 +1,6 @@
+from datetime import datetime, timezone
+import os
+
 from airflow import DAG
 from airflow.models.param import Param
 from airflow.operators.bash import BashOperator
@@ -15,10 +18,11 @@ SPARK = (
 
 with DAG(
     dag_id="aerowatch_lakehouse",
-    schedule=None,
+    schedule=os.getenv("AEROWATCH_DAG_SCHEDULE") or None,
+    start_date=datetime(2026, 12, 5, tzinfo=timezone.utc),
     catchup=False,
     max_active_runs=1,
-    params={"jour_export": Param("2026-12-05", type="string", format="date")},
+    params={"jour_export": Param(None, type=["null", "string"], format="date")},
 ) as dag:
     scripts = [
         "build_opensky_history_silver",
@@ -43,7 +47,11 @@ with DAG(
     export = BashOperator(
         task_id="export_dashboard",
         bash_command=f'{SPARK} /app/lakehouse/export_dashboard.py "$JOUR_EXPORT"',
-        env={"JOUR_EXPORT": "{{ params.jour_export }}"},
+        env={
+            "JOUR_EXPORT": (
+                "{{ params.jour_export or dag_run.start_date.strftime('%Y-%m-%d') }}"
+            ),
+        },
         append_env=True,
         cwd="/app",
     )

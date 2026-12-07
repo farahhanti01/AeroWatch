@@ -54,7 +54,7 @@ try:
     if sum(row["nb_positions"] for row in hourly_rows) != summary["positions"]:
         raise RuntimeError("Silver et Gold diffèrent pour cette date. Recalcule Gold.")
 
-        segment_atypique = None
+    segment_atypique = None
     scores_path = f"{base}/gold/opensky_trajectory_scores"
 
     if Path(scores_path, "_delta_log").is_dir():
