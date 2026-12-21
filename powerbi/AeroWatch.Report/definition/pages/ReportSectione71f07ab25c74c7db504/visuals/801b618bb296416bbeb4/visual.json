@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "801b618bb296416bbeb4",
+  "position": {
+    "x": 20,
+    "y": 300,
+    "z": 5000,
+    "width": 850,
+    "height": 560,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_metar"
+                    }
+                  },
+                  "Property": "station_id"
+                }
+              },
+              "queryRef": "sprint3_metar.station_id",
+              "nativeQueryRef": "station_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_metar"
+                    }
+                  },
+                  "Property": "observed_at"
+                }
+              },
+              "queryRef": "sprint3_metar.observed_at",
+              "nativeQueryRef": "observed_at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_metar"
+                    }
+                  },
+                  "Property": "temp_c"
+                }
+              },
+              "queryRef": "sprint3_metar.temp_c",
+              "nativeQueryRef": "temp_c"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_metar"
+                    }
+                  },
+                  "Property": "wind_speed_mps"
+                }
+              },
+              "queryRef": "sprint3_metar.wind_speed_mps",
+              "nativeQueryRef": "wind_speed_mps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_metar"
+                    }
+                  },
+                  "Property": "visibility_m"
+                }
+              },
+              "queryRef": "sprint3_metar.visibility_m",
+              "nativeQueryRef": "visibility_m"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_metar"
+                    }
+                  },
+                  "Property": "flight_category"
+                }
+              },
+              "queryRef": "sprint3_metar.flight_category",
+              "nativeQueryRef": "flight_category"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'METAR Silver'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

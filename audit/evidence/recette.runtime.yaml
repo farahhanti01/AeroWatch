@@ -1,0 +1,11 @@
+﻿# Recette uniquement : cache Maven/Ivy partagé sur le disque local.
+services:
+  spark:
+    volumes:
+      - ./data/raw/recette-ivy:/tmp/.ivy2
+  spark-stream:
+    volumes:
+      - ./data/raw/recette-ivy:/tmp/.ivy2
+  airflow:
+    volumes:
+      - ./data/raw/recette-ivy:/tmp/.ivy2

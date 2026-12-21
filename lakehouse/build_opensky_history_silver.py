@@ -1,3 +1,4 @@
+from quality_gate import publish_validated
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
@@ -51,12 +52,11 @@ try:
     silver = controle.filter(F.col("motif_rejet").isNull()).drop("motif_rejet")
     rejets = controle.filter(F.col("motif_rejet").isNotNull())
 
-    silver.write.format("delta").mode("overwrite").save(
-        "/app/data/delta/silver/opensky_history"
-    )
     rejets.write.format("delta").mode("overwrite").save(
         "/app/data/delta/quarantine/opensky_history"
     )
+    publish_validated(silver, "opensky_history", "/app/data/delta/silver/opensky_history")
+
 
     print(f"Observations historiques valides : {silver.count()}")
     print(f"Observations historiques rejetées : {rejets.count()}")

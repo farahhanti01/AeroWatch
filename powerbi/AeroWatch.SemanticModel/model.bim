@@ -1,0 +1,1602 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"dim_time\", \"dim_region\", \"dim_airport\", \"dim_aircraft\", \"fact_flight_observation\", \"fact_air_traffic_hourly\", \"fact_flight_anomalies\", \"fact_flink_windows\", \"air_traffic_cube\", \"air_traffic_rollup\", \"air_traffic_grouping_sets\", \"sprint3_metar\", \"sprint3_quality\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "544e2148-9bc8-4580-a042-e40a24d35be7",
+        "fromColumn": "time_id",
+        "fromTable": "fact_flight_observation",
+        "toColumn": "time_id",
+        "toTable": "dim_time"
+      },
+      {
+        "name": "e6bbc73d-ab23-493e-8250-14ef8e84e285",
+        "fromColumn": "region_id",
+        "fromTable": "fact_flight_observation",
+        "toColumn": "region_id",
+        "toTable": "dim_region"
+      },
+      {
+        "name": "b721989d-99af-49d6-acc9-85e2df837949",
+        "fromColumn": "airport_id",
+        "fromTable": "fact_flight_observation",
+        "toColumn": "airport_id",
+        "toTable": "dim_airport"
+      },
+      {
+        "name": "30579f67-a485-405c-804a-e78bcabbe2fd",
+        "fromColumn": "icao24",
+        "fromTable": "fact_flight_observation",
+        "toColumn": "icao24",
+        "toTable": "dim_aircraft"
+      },
+      {
+        "name": "97ef9a87-46e8-4a83-ab1b-44d07452c4af",
+        "fromColumn": "time_id",
+        "fromTable": "fact_flight_anomalies",
+        "toColumn": "time_id",
+        "toTable": "dim_time"
+      },
+      {
+        "name": "2bef0249-dd54-4223-b5a7-0c12a8ee1240",
+        "fromColumn": "region_id",
+        "fromTable": "fact_flight_anomalies",
+        "toColumn": "region_id",
+        "toTable": "dim_region"
+      },
+      {
+        "name": "9962559b-a74a-4998-9914-b0c58ccc4ea5",
+        "fromColumn": "airport_id",
+        "fromTable": "fact_flight_anomalies",
+        "toColumn": "airport_id",
+        "toTable": "dim_airport"
+      },
+      {
+        "name": "c8f6980b-ac3b-4852-8acd-9b1122fd4a9b",
+        "fromColumn": "icao24",
+        "fromTable": "fact_flight_anomalies",
+        "toColumn": "icao24",
+        "toTable": "dim_aircraft"
+      },
+      {
+        "name": "da48eb7d-aff9-42d5-8ed4-a59f8537baa2",
+        "fromColumn": "time_id",
+        "fromTable": "fact_air_traffic_hourly",
+        "toColumn": "time_id",
+        "toTable": "dim_time"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "dim_time",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "time_id",
+            "dataType": "int64",
+            "lineageTag": "328117e9-6153-4230-a0c8-c1116fef32c0",
+            "sourceColumn": "time_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour_utc",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "88572368-82de-49b0-982e-0762bc594a37",
+            "sourceColumn": "hour_utc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "6ae9c181-4dcd-40d3-b091-1c23e4ae084a",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "lineageTag": "a8a31435-2991-4382-877e-98a25f4f2649",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "lineageTag": "58594642-dba0-457d-af02-2d490b48a44d",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day",
+            "dataType": "int64",
+            "lineageTag": "915dd7e7-c211-4485-97b7-cf6137b319b5",
+            "sourceColumn": "day",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour",
+            "dataType": "int64",
+            "lineageTag": "eea1cb87-63fa-4fdc-a84f-04bd68299b32",
+            "sourceColumn": "hour",
+            "summarizeBy": "none"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendrier UTC",
+            "levels": [
+              {
+                "name": "year",
+                "column": "year",
+                "lineageTag": "01783c55-49c6-458e-9fb6-98d304172d56",
+                "ordinal": 0
+              },
+              {
+                "name": "month",
+                "column": "month",
+                "lineageTag": "c19ca51b-cfda-408e-84ad-fb3c01a702c4",
+                "ordinal": 1
+              },
+              {
+                "name": "date_utc",
+                "column": "date_utc",
+                "lineageTag": "5009f533-0e43-425e-8037-a5d3416e6323",
+                "ordinal": 2
+              },
+              {
+                "name": "hour",
+                "column": "hour",
+                "lineageTag": "2dbbc661-57a2-4af7-9192-a65019687bc7",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "28f0aea9-56cf-4812-bf33-7ca89f9d52e8"
+          }
+        ],
+        "lineageTag": "1b9c59c7-4c72-4d50-9b38-997a3ccaeb0e",
+        "partitions": [
+          {
+            "name": "dim_time",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\dim_time.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_region",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "region_id",
+            "dataType": "string",
+            "lineageTag": "524ec117-e31e-41fa-913e-f0c2e639c24a",
+            "sourceColumn": "region_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lat_cell",
+            "dataCategory": "Latitude",
+            "dataType": "int64",
+            "lineageTag": "f1fd03d2-f9c9-4547-afc4-6e74f36eaa6c",
+            "sourceColumn": "lat_cell",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lon_cell",
+            "dataCategory": "Longitude",
+            "dataType": "int64",
+            "lineageTag": "dbf1361e-abfd-47cb-b464-7d98569ca6a5",
+            "sourceColumn": "lon_cell",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "3f84ea6a-1ae8-4259-b51e-229d483ce240",
+        "partitions": [
+          {
+            "name": "dim_region",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\dim_region.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_airport",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "airport_id",
+            "dataType": "int64",
+            "lineageTag": "9daed13e-dcc3-4dfe-b69c-58cde906d692",
+            "sourceColumn": "airport_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ident",
+            "dataType": "string",
+            "lineageTag": "5114a980-7aff-44ca-8130-c53dc636f298",
+            "sourceColumn": "ident",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "lineageTag": "933e23a0-ab4c-4425-b200-b3b0d3ef45e1",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "lineageTag": "59b039d4-069e-4325-be95-49b7c21a71eb",
+            "sourceColumn": "type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latitude",
+            "dataCategory": "Latitude",
+            "dataType": "double",
+            "lineageTag": "ce4ff8bb-3c18-46c4-ba09-a25d26b63e19",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "longitude",
+            "dataCategory": "Longitude",
+            "dataType": "double",
+            "lineageTag": "115e0c25-8a20-4410-a4b8-a6bfcaefb395",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "icao_code",
+            "dataType": "string",
+            "lineageTag": "48b46c01-34ea-4ccf-a01b-31f77578a913",
+            "sourceColumn": "icao_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gps_code",
+            "dataType": "string",
+            "lineageTag": "1a598521-61be-49b8-b52b-360e468db435",
+            "sourceColumn": "gps_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "iata_code",
+            "dataType": "string",
+            "lineageTag": "ef32dc05-ff07-47ab-8202-9d083237dddd",
+            "sourceColumn": "iata_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "iso_country",
+            "dataType": "string",
+            "lineageTag": "5b857f70-012f-44d7-89b8-c8cc83bdec92",
+            "sourceColumn": "iso_country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "iso_region",
+            "dataType": "string",
+            "lineageTag": "b297cbfc-f041-4a01-918b-5d09778b04fc",
+            "sourceColumn": "iso_region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "municipality",
+            "dataType": "string",
+            "lineageTag": "fa2ef4db-d4e0-422a-a75f-5a21439a4402",
+            "sourceColumn": "municipality",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_url",
+            "dataType": "string",
+            "lineageTag": "918094b0-fa73-4395-a273-ebcfa430abf8",
+            "sourceColumn": "source_url",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_sha256",
+            "dataType": "string",
+            "lineageTag": "b361ef62-c67e-467a-8b6c-a0f455405db7",
+            "sourceColumn": "source_sha256",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_retrieved_at",
+            "dataType": "string",
+            "lineageTag": "d1a11f8b-a115-4aba-bfef-41a86fe3996e",
+            "sourceColumn": "source_retrieved_at",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "1807dc4e-4b96-4204-a852-97cfea5fc46b",
+        "partitions": [
+          {
+            "name": "dim_airport",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\dim_airport.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_aircraft",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "icao24",
+            "dataType": "string",
+            "lineageTag": "4c9c2657-d26d-4075-8056-7e4b11d5df84",
+            "sourceColumn": "icao24",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_seen",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "12af5217-83a7-46cd-a92c-adb0e6a7e7ae",
+            "sourceColumn": "first_seen",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "last_seen",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "cf959d83-45c4-46e4-a704-ace025508342",
+            "sourceColumn": "last_seen",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "7d03c25e-001e-4355-91cd-ccec4ee0d527",
+        "partitions": [
+          {
+            "name": "dim_aircraft",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\dim_aircraft.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_flight_observation",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "observation_id",
+            "dataType": "string",
+            "lineageTag": "c09cdf08-7436-4403-bf7d-b8b0778cb72d",
+            "sourceColumn": "observation_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "icao24",
+            "dataType": "string",
+            "lineageTag": "4bca7f31-ac76-4e9e-bfea-ba1227e5a6dd",
+            "sourceColumn": "icao24",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position_time",
+            "dataType": "int64",
+            "lineageTag": "b1f63f5b-d164-4401-806a-620a21327827",
+            "sourceColumn": "position_time",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position_at",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "4da775c1-07b0-4ce8-8543-b7ff795c8bb9",
+            "sourceColumn": "position_at",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "longitude",
+            "dataCategory": "Longitude",
+            "dataType": "double",
+            "lineageTag": "27d9bb63-088a-4c39-b4d9-0b9cc8edae5f",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latitude",
+            "dataCategory": "Latitude",
+            "dataType": "double",
+            "lineageTag": "e71853d2-2788-4c9c-bcdd-2308814cf36e",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "callsign",
+            "dataType": "string",
+            "lineageTag": "a753bb65-3f72-4ac2-9811-dd65e9677a43",
+            "sourceColumn": "callsign",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "altitude_m",
+            "dataType": "double",
+            "lineageTag": "a5202aa5-78d8-4784-9c12-ca7f10183027",
+            "sourceColumn": "altitude_m",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vitesse_m_s",
+            "dataType": "double",
+            "lineageTag": "6939bd90-745f-4605-bd60-1b84e941bf34",
+            "sourceColumn": "vitesse_m_s",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cap_deg",
+            "dataType": "double",
+            "lineageTag": "ad852de6-ae36-4581-a13c-41ca6187b795",
+            "sourceColumn": "cap_deg",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source",
+            "dataType": "string",
+            "lineageTag": "da62db62-e49b-44fb-998a-1560eb085cd1",
+            "sourceColumn": "source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flink_decision",
+            "dataType": "string",
+            "lineageTag": "4471b4f9-6d70-46c7-9fd0-2ef299e17b40",
+            "sourceColumn": "flink_decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rule_id",
+            "dataType": "string",
+            "lineageTag": "f4869e26-80b6-414c-859b-e0ff65f14753",
+            "sourceColumn": "rule_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "threshold_mps",
+            "dataType": "double",
+            "lineageTag": "31dff84f-6398-40dd-800e-8027d7eb659f",
+            "sourceColumn": "threshold_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_offset",
+            "dataType": "int64",
+            "lineageTag": "f39579fe-d495-4350-a977-be438eb9453d",
+            "sourceColumn": "source_offset",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airport_id",
+            "dataType": "int64",
+            "lineageTag": "cc35eddd-cc88-47d2-8aa3-9de5a48a49fd",
+            "sourceColumn": "airport_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airport_distance_km",
+            "dataType": "double",
+            "lineageTag": "e77ce9ee-9a2e-4f50-b25c-bb26a23ffe7f",
+            "sourceColumn": "airport_distance_km",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "station_id",
+            "dataType": "string",
+            "lineageTag": "bf3400e7-0b63-49af-a07b-eb38dce3f0e6",
+            "sourceColumn": "station_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed_at",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "5b8ecc5c-2057-4ab7-8883-996490771b56",
+            "sourceColumn": "observed_at",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_age_s",
+            "dataType": "int64",
+            "lineageTag": "15c31a97-8943-4396-a1c4-a9eda04503d7",
+            "sourceColumn": "weather_age_s",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_distance_km",
+            "dataType": "double",
+            "lineageTag": "62fc6d34-7ceb-4909-afc9-b73623c358d7",
+            "sourceColumn": "weather_distance_km",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "temp_c",
+            "dataType": "double",
+            "lineageTag": "b716ae62-a4d8-4a1c-95f7-60c247506735",
+            "sourceColumn": "temp_c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "visibility_m",
+            "dataType": "double",
+            "lineageTag": "06ca22b6-fcb6-4414-aad1-d2040add45b4",
+            "sourceColumn": "visibility_m",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wind_speed_mps",
+            "dataType": "double",
+            "lineageTag": "a64e8151-83b6-4a9f-b297-6311663d81cf",
+            "sourceColumn": "wind_speed_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wind_dir_degrees",
+            "dataType": "double",
+            "lineageTag": "f12462b1-2878-421c-b298-488ba7446755",
+            "sourceColumn": "wind_dir_degrees",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pressure_hpa",
+            "dataType": "double",
+            "lineageTag": "2b8d3417-304e-48e9-878e-4b6ee79c9a82",
+            "sourceColumn": "pressure_hpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wx_string",
+            "dataType": "string",
+            "lineageTag": "faadba18-e6e6-4814-ad5f-3ac87822743e",
+            "sourceColumn": "wx_string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flight_category",
+            "dataType": "string",
+            "lineageTag": "8de0cc70-2f88-4260-9997-db12ab9b5d72",
+            "sourceColumn": "flight_category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_event_id",
+            "dataType": "string",
+            "lineageTag": "31b57d5a-aedb-4fad-928f-5fa0fb3367a0",
+            "sourceColumn": "weather_event_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_id",
+            "dataType": "string",
+            "lineageTag": "dbf02eea-6594-4e8b-9d2c-01c76c5deebb",
+            "sourceColumn": "region_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_status",
+            "dataType": "string",
+            "lineageTag": "2b3ee4f3-582c-479c-870f-2802ea0867f2",
+            "sourceColumn": "weather_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "time_id",
+            "dataType": "int64",
+            "lineageTag": "991f7520-44fb-4d69-abac-de48a7e1d731",
+            "sourceColumn": "time_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "eb3b3f6c-f638-4c12-8924-e31ee08211ec",
+        "measures": [
+          {
+            "name": "Positions",
+            "expression": "COUNTROWS(fact_flight_observation)",
+            "formatString": "#,0",
+            "lineageTag": "05233da0-42a7-4585-8bbd-93981bee6b9a"
+          },
+          {
+            "name": "Appareils distincts",
+            "expression": "DISTINCTCOUNT(fact_flight_observation[icao24])",
+            "formatString": "#,0",
+            "lineageTag": "da582e3a-8083-442a-8071-cdda468702a4"
+          },
+          {
+            "name": "Historique",
+            "expression": "CALCULATE([Positions],fact_flight_observation[source]=\"historique\")",
+            "formatString": "#,0",
+            "lineageTag": "4fecd34d-cb6b-44da-8da0-8124c46f22ca"
+          },
+          {
+            "name": "Streaming",
+            "expression": "CALCULATE([Positions],fact_flight_observation[source]=\"flux\")",
+            "formatString": "#,0",
+            "lineageTag": "6be96a7b-35b7-421e-82f6-3def8122da5e"
+          },
+          {
+            "name": "Vitesse moyenne m/s",
+            "expression": "AVERAGE(fact_flight_observation[vitesse_m_s])",
+            "formatString": "0.00",
+            "lineageTag": "563d4eb3-55e6-400e-b829-826b7c6ae0a8"
+          },
+          {
+            "name": "Positions météo",
+            "expression": "COUNT(fact_flight_observation[weather_age_s])",
+            "formatString": "#,0",
+            "lineageTag": "eb824b92-0056-4cda-bf8d-8afd2dcbafa5"
+          },
+          {
+            "name": "Couverture météo",
+            "expression": "DIVIDE([Positions météo],[Positions])",
+            "formatString": "0.0%",
+            "lineageTag": "e9e2fe1a-47ba-4401-b359-1428bfc5b474"
+          },
+          {
+            "name": "Couverture météo flux",
+            "expression": "DIVIDE(CALCULATE([Positions météo],fact_flight_observation[source]=\"flux\"),[Streaming])",
+            "formatString": "0.0%",
+            "lineageTag": "407cccfc-ca21-409d-b0ba-ab05e4f73b96"
+          },
+          {
+            "name": "Positions aéroport",
+            "expression": "COUNT(fact_flight_observation[airport_id])",
+            "formatString": "#,0",
+            "lineageTag": "727fc9a7-b73b-4d8d-b0e4-b2fdb4110a8d"
+          },
+          {
+            "name": "Alertes Flink",
+            "expression": "CALCULATE(COUNTROWS(fact_flight_anomalies),fact_flight_anomalies[anomaly_type]=\"FLINK_SPEED\")",
+            "formatString": "#,0",
+            "lineageTag": "c3782a64-9974-4988-bb22-19ddc6130e97"
+          },
+          {
+            "name": "Segments notés",
+            "expression": "CALCULATE(COUNTROWS(fact_flight_anomalies),fact_flight_anomalies[anomaly_type]=\"ML_ATYPICALITY\")",
+            "formatString": "#,0",
+            "lineageTag": "e0b25c5f-c392-42dc-8ff5-5973da96c8f5"
+          },
+          {
+            "name": "Score moyen",
+            "expression": "AVERAGE(fact_flight_anomalies[score_atypicite])",
+            "formatString": "0.000",
+            "lineageTag": "e00fbe25-31d8-450f-99a7-6778044e4820"
+          },
+          {
+            "name": "Aéroports référencés",
+            "expression": "COUNTROWS(dim_airport)",
+            "formatString": "#,0",
+            "lineageTag": "a0dc29c1-5888-4571-b4d5-515b3aa140f2"
+          },
+          {
+            "name": "Rapports METAR",
+            "expression": "COUNTROWS(sprint3_metar)",
+            "formatString": "#,0",
+            "lineageTag": "226b2c17-2619-484a-b6d0-6e97f4050a63"
+          },
+          {
+            "name": "Contrôles qualité réussis",
+            "expression": "SUM(sprint3_quality[passed])",
+            "formatString": "#,0",
+            "lineageTag": "2a7edcf3-ce01-489e-996f-54930d595d66"
+          },
+          {
+            "name": "Positions cube détaillé",
+            "expression": "CALCULATE(SUM(air_traffic_cube[position_count]),air_traffic_cube[grouping_mask]=0)",
+            "formatString": "#,0",
+            "lineageTag": "9fb66e3c-8fdb-4bea-ab44-7ce0b498919b"
+          },
+          {
+            "name": "Distincts cube cellule",
+            "expression": "IF(HASONEVALUE(air_traffic_cube[grouping_mask]) && COUNTROWS(air_traffic_cube)=1,MAX(air_traffic_cube[distinct_aircraft]))",
+            "formatString": "#,0",
+            "lineageTag": "1ba0c3ae-6c86-405d-9e68-938faa897110"
+          },
+          {
+            "name": "Positions fenêtre 5 min",
+            "expression": "CALCULATE(SUM(fact_flink_windows[position_count]),fact_flink_windows[window_minutes]=5)",
+            "formatString": "#,0",
+            "lineageTag": "a593bb2f-45e0-45d8-a467-814caff893e2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_flight_observation",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\fact_flight_observation.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_air_traffic_hourly",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "time_id",
+            "dataType": "int64",
+            "lineageTag": "afeb4ba4-7755-4507-a7bc-7b8bb9a1707e",
+            "sourceColumn": "time_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position_count",
+            "dataType": "int64",
+            "lineageTag": "2a7e45c3-09a5-4a87-ae57-4231253d9ddf",
+            "sourceColumn": "position_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distinct_aircraft",
+            "dataType": "int64",
+            "lineageTag": "20d9c019-ba65-43eb-8a36-62775c5e3f75",
+            "sourceColumn": "distinct_aircraft",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_count",
+            "dataType": "int64",
+            "lineageTag": "696cb8b8-88dc-421f-b0c6-642c66a2d2eb",
+            "sourceColumn": "speed_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_sum_mps",
+            "dataType": "double",
+            "lineageTag": "91e68545-3615-47dd-84fa-5fea57ae98d8",
+            "sourceColumn": "speed_sum_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "average_speed_mps",
+            "dataType": "double",
+            "lineageTag": "2090f240-622e-46e0-b755-f99c3e90ef6e",
+            "sourceColumn": "average_speed_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airport_matches",
+            "dataType": "int64",
+            "lineageTag": "befca354-6a92-46db-a898-a08554d3e941",
+            "sourceColumn": "airport_matches",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_matches",
+            "dataType": "int64",
+            "lineageTag": "80a3c5ab-e6d2-466a-8761-2321652daa82",
+            "sourceColumn": "weather_matches",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "eff79d5b-1a68-438f-92a3-ea9dd8218669",
+        "partitions": [
+          {
+            "name": "fact_air_traffic_hourly",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\fact_air_traffic_hourly.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_flight_anomalies",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "observation_id",
+            "dataType": "string",
+            "lineageTag": "71b0c72c-d79e-4459-aa39-2bfeac68e780",
+            "sourceColumn": "observation_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "anomaly_id",
+            "dataType": "string",
+            "lineageTag": "237a796f-69b7-44c4-9478-0de9910acb92",
+            "sourceColumn": "anomaly_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "anomaly_type",
+            "dataType": "string",
+            "lineageTag": "6040ad3d-665b-4bb5-831f-09b3def978e9",
+            "sourceColumn": "anomaly_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed_speed_mps",
+            "dataType": "double",
+            "lineageTag": "d652cf88-ef56-4c18-95d3-8003964c527d",
+            "sourceColumn": "observed_speed_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "threshold_mps",
+            "dataType": "double",
+            "lineageTag": "ad825c69-be88-4266-a89d-231b30b22b67",
+            "sourceColumn": "threshold_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "score_atypicite",
+            "dataType": "double",
+            "lineageTag": "a96620e7-f165-4cb6-9e35-ce9dfe8768a8",
+            "sourceColumn": "score_atypicite",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "time_id",
+            "dataType": "int64",
+            "lineageTag": "48233aef-b8b7-4892-a358-4cf2d3192ba5",
+            "sourceColumn": "time_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "icao24",
+            "dataType": "string",
+            "lineageTag": "3802e64a-ce9e-4d75-9ef2-b82ed82429a7",
+            "sourceColumn": "icao24",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_id",
+            "dataType": "string",
+            "lineageTag": "cc00f920-f0fa-492e-8db1-2d89a997349d",
+            "sourceColumn": "region_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airport_id",
+            "dataType": "int64",
+            "lineageTag": "b6b8b45b-4e78-4265-8f9c-d8a74e15c8b2",
+            "sourceColumn": "airport_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ae2ea822-e587-42cb-9483-e69bfd3d10a8",
+        "partitions": [
+          {
+            "name": "fact_flight_anomalies",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\fact_flight_anomalies.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_flink_windows",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "schema_version",
+            "dataType": "int64",
+            "lineageTag": "6d55942d-b4dd-4ab3-99fe-1faf8411e9ff",
+            "sourceColumn": "schema_version",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "event_type",
+            "dataType": "string",
+            "lineageTag": "ea8ddd62-0d10-4f85-a901-63c7a4acfea3",
+            "sourceColumn": "event_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "event_id",
+            "dataType": "string",
+            "lineageTag": "30f9696b-b9f5-4af7-94be-8863d91a3ca3",
+            "sourceColumn": "event_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "data_origin",
+            "dataType": "string",
+            "lineageTag": "2e056a81-d841-4f03-b9ba-b84aa72c8e2c",
+            "sourceColumn": "data_origin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zone",
+            "dataType": "string",
+            "lineageTag": "32900d54-33ef-48ec-b583-a36c54da45b5",
+            "sourceColumn": "zone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "window_minutes",
+            "dataType": "int64",
+            "lineageTag": "5eccecdc-f92a-4ca4-b06c-c7f5aa4b7b33",
+            "sourceColumn": "window_minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "window_start_ms",
+            "dataType": "int64",
+            "lineageTag": "e47ef11e-be0d-422f-a32c-83daf3a661f5",
+            "sourceColumn": "window_start_ms",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "window_end_ms",
+            "dataType": "int64",
+            "lineageTag": "0affff77-da93-4c1f-bd9e-70d80551e797",
+            "sourceColumn": "window_end_ms",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position_count",
+            "dataType": "int64",
+            "lineageTag": "e99b6767-f0e9-47b9-893f-00f80a482794",
+            "sourceColumn": "position_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distinct_aircraft",
+            "dataType": "int64",
+            "lineageTag": "b43f02a1-2cc9-4452-9ccf-c5fb0e40ed81",
+            "sourceColumn": "distinct_aircraft",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_count",
+            "dataType": "int64",
+            "lineageTag": "ac665e70-a68a-439b-a3a0-b615a2c914cd",
+            "sourceColumn": "speed_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "average_speed_mps",
+            "dataType": "double",
+            "lineageTag": "349ed167-2f15-4a8d-9ec8-e36183ef9b06",
+            "sourceColumn": "average_speed_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result_topic",
+            "dataType": "string",
+            "lineageTag": "f8bcd557-3138-4602-aa0d-efab7878a2a5",
+            "sourceColumn": "result_topic",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result_partition",
+            "dataType": "int64",
+            "lineageTag": "2c4a1061-31b8-4149-bbb2-de41b1c8ccdf",
+            "sourceColumn": "result_partition",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result_offset",
+            "dataType": "int64",
+            "lineageTag": "03d767c5-9cef-4809-8461-a18d3c302164",
+            "sourceColumn": "result_offset",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result_kafka_timestamp",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "84865c04-3aef-487e-8772-e75ee3bf7038",
+            "sourceColumn": "result_kafka_timestamp",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ingested_at",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "a5b75253-81b1-4743-8344-027e40a1d400",
+            "sourceColumn": "ingested_at",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "5cd9ba35-c3b6-4e6a-8a1b-34af87bff88a",
+        "partitions": [
+          {
+            "name": "fact_flink_windows",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\fact_flink_windows.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "air_traffic_cube",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "jour_utc",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "afe4b88d-ed01-4258-a6cc-462356da9aab",
+            "sourceColumn": "jour_utc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_id",
+            "dataType": "string",
+            "lineageTag": "99cc95a5-0714-42e8-aa4a-65da666072df",
+            "sourceColumn": "region_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source",
+            "dataType": "string",
+            "lineageTag": "a1b225f3-c455-41a1-807b-16dd09299c7e",
+            "sourceColumn": "source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grouping_mask",
+            "dataType": "int64",
+            "lineageTag": "483e5679-9107-4601-a3bb-01616bc54e3a",
+            "sourceColumn": "grouping_mask",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position_count",
+            "dataType": "int64",
+            "lineageTag": "647747f7-d757-4f36-8830-c2c6107bda00",
+            "sourceColumn": "position_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distinct_aircraft",
+            "dataType": "int64",
+            "lineageTag": "d4a00d71-8c8d-4416-bcdc-53862cd1659a",
+            "sourceColumn": "distinct_aircraft",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_count",
+            "dataType": "int64",
+            "lineageTag": "d1f883cb-75c3-45fb-b67a-61ae85afff26",
+            "sourceColumn": "speed_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_sum_mps",
+            "dataType": "double",
+            "lineageTag": "c9ea21bf-79a7-4985-bd86-9d5d6d10f90c",
+            "sourceColumn": "speed_sum_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "average_speed_mps",
+            "dataType": "double",
+            "lineageTag": "0c7bc047-44c0-4fb3-a96e-a8781735e217",
+            "sourceColumn": "average_speed_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_matches",
+            "dataType": "int64",
+            "lineageTag": "da08df56-496d-46d3-85f0-1514a0b18478",
+            "sourceColumn": "weather_matches",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airport_matches",
+            "dataType": "int64",
+            "lineageTag": "36b666e1-004e-4243-a658-328c3e40be2e",
+            "sourceColumn": "airport_matches",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "26b8ca17-ab6b-4fbe-90e0-c21ee08530e6",
+        "partitions": [
+          {
+            "name": "air_traffic_cube",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\air_traffic_cube.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "air_traffic_rollup",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "month_utc",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "7258ddb5-cab8-4185-b4b6-ffb2c4e7d569",
+            "sourceColumn": "month_utc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jour_utc",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "49cbfd41-134d-4e2c-b1fa-2d7da7db8871",
+            "sourceColumn": "jour_utc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "time_id",
+            "dataType": "int64",
+            "lineageTag": "7b60ed9e-9f57-4f1c-8185-bae25b501a89",
+            "sourceColumn": "time_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grouping_mask",
+            "dataType": "int64",
+            "lineageTag": "80842df7-e2dc-41fb-ba4a-5fde7e746f37",
+            "sourceColumn": "grouping_mask",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position_count",
+            "dataType": "int64",
+            "lineageTag": "49746e58-f0b7-4414-bea0-92f83cc767fc",
+            "sourceColumn": "position_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distinct_aircraft",
+            "dataType": "int64",
+            "lineageTag": "323d461b-a07e-4bdc-9647-35338b612562",
+            "sourceColumn": "distinct_aircraft",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_count",
+            "dataType": "int64",
+            "lineageTag": "9b68804c-7aef-4e4f-94ae-ee7b2d3bce20",
+            "sourceColumn": "speed_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_sum_mps",
+            "dataType": "double",
+            "lineageTag": "ae9df64a-951f-40a1-b8f7-35669b3e5c65",
+            "sourceColumn": "speed_sum_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "average_speed_mps",
+            "dataType": "double",
+            "lineageTag": "a6db37cf-800a-4c69-8cfc-359bb6186dae",
+            "sourceColumn": "average_speed_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_matches",
+            "dataType": "int64",
+            "lineageTag": "8ceea9df-d279-46e7-b7f5-e2711a79f125",
+            "sourceColumn": "weather_matches",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airport_matches",
+            "dataType": "int64",
+            "lineageTag": "1fced2b9-b314-4f8f-bd16-114a2dfa8c1a",
+            "sourceColumn": "airport_matches",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "eacd1f51-e21e-4626-98af-304142adbe9d",
+        "partitions": [
+          {
+            "name": "air_traffic_rollup",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\air_traffic_rollup.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "air_traffic_grouping_sets",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "region_id",
+            "dataType": "string",
+            "lineageTag": "4b5a90af-6db2-4161-aa78-7f6b7ee1ca46",
+            "sourceColumn": "region_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airport_id",
+            "dataType": "int64",
+            "lineageTag": "789f15b1-e292-4f76-8ac5-e7a27cb5b2a5",
+            "sourceColumn": "airport_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grouping_mask",
+            "dataType": "int64",
+            "lineageTag": "41ebedb6-f398-4581-9aea-efc043926d42",
+            "sourceColumn": "grouping_mask",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "position_count",
+            "dataType": "int64",
+            "lineageTag": "4a6422c0-a358-4f76-addf-7c2f602b5a10",
+            "sourceColumn": "position_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distinct_aircraft",
+            "dataType": "int64",
+            "lineageTag": "28af0b08-b278-4790-9941-99c10ca57cc9",
+            "sourceColumn": "distinct_aircraft",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_count",
+            "dataType": "int64",
+            "lineageTag": "7cf711e3-87b2-48e6-aacd-80dac5e68711",
+            "sourceColumn": "speed_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "speed_sum_mps",
+            "dataType": "double",
+            "lineageTag": "544715e3-3d5b-4bb2-8f19-cad45fb5ff7c",
+            "sourceColumn": "speed_sum_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "average_speed_mps",
+            "dataType": "double",
+            "lineageTag": "e534b8ea-ed7e-45de-b014-265cc483f166",
+            "sourceColumn": "average_speed_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather_matches",
+            "dataType": "int64",
+            "lineageTag": "d75ed5a7-c355-4edd-b585-4c3f663798c1",
+            "sourceColumn": "weather_matches",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "airport_matches",
+            "dataType": "int64",
+            "lineageTag": "c41b19dc-0c46-455b-9731-19ed7720115a",
+            "sourceColumn": "airport_matches",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "fef5cd29-f72f-4ff5-a22a-1620e1c6544b",
+        "partitions": [
+          {
+            "name": "air_traffic_grouping_sets",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\air_traffic_grouping_sets.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "sprint3_metar",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "station_id",
+            "dataType": "string",
+            "lineageTag": "e5af9890-9264-436e-8186-75825241f2e1",
+            "sourceColumn": "station_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed_at",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "0612ada7-f230-4d11-af74-70c71f62ea85",
+            "sourceColumn": "observed_at",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latitude",
+            "dataCategory": "Latitude",
+            "dataType": "double",
+            "lineageTag": "4545dc64-9514-4b95-8d39-84812c4e01ce",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "longitude",
+            "dataCategory": "Longitude",
+            "dataType": "double",
+            "lineageTag": "08e00c11-5820-46f5-bd45-08152e90faea",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "temp_c",
+            "dataType": "double",
+            "lineageTag": "950f9744-bb61-4742-a82e-aa537e6ce144",
+            "sourceColumn": "temp_c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wind_speed_mps",
+            "dataType": "double",
+            "lineageTag": "a5230522-9a85-49d5-9f58-711174aa038f",
+            "sourceColumn": "wind_speed_mps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wind_dir_degrees",
+            "dataType": "double",
+            "lineageTag": "f0237678-3ca9-4ae2-add5-0f13e4532150",
+            "sourceColumn": "wind_dir_degrees",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "visibility_m",
+            "dataType": "double",
+            "lineageTag": "a22d6f24-5140-4f5b-be0a-f085b3522ef4",
+            "sourceColumn": "visibility_m",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flight_category",
+            "dataType": "string",
+            "lineageTag": "1c1070ef-06e4-4617-b218-a81905ba1b83",
+            "sourceColumn": "flight_category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pressure_hpa",
+            "dataType": "double",
+            "lineageTag": "89d84eff-5247-4266-acd1-2270b07acc58",
+            "sourceColumn": "pressure_hpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wx_string",
+            "dataType": "string",
+            "lineageTag": "9653a19f-8fad-4b76-978c-9223e38cde04",
+            "sourceColumn": "wx_string",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ab231e3c-ad35-48f4-bb93-f3be0de883a6",
+        "partitions": [
+          {
+            "name": "sprint3_metar",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\sprint3_metar.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "sprint3_quality",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "dataset",
+            "dataType": "string",
+            "lineageTag": "a57a49c2-935a-4aae-ba30-69dc4c26acb9",
+            "sourceColumn": "dataset",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "utc",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm:ss",
+            "lineageTag": "15ea5dd5-6ff8-47aa-a3e6-a6eaf5753e02",
+            "sourceColumn": "utc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "lineageTag": "d8a7591a-fa99-4d57-a411-bc65a63372bd",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rows",
+            "dataType": "int64",
+            "lineageTag": "a5964698-449a-495d-8518-5333164207e9",
+            "sourceColumn": "rows",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "checks",
+            "dataType": "int64",
+            "lineageTag": "5f59fd25-82b9-46c9-b67c-f612278b0b82",
+            "sourceColumn": "checks",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "passed",
+            "dataType": "int64",
+            "lineageTag": "87621704-00d2-4c73-959f-ccdff6a0c314",
+            "sourceColumn": "passed",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "82419011-fa02-43b0-9281-37f06bc8f5ec",
+        "partitions": [
+          {
+            "name": "sprint3_quality",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(\"C:\\Dev\\Projects\\AeroWatch\\data\\delta\\exports\\bi\\powerbi_parquet\\sprint3_quality.parquet\"))",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

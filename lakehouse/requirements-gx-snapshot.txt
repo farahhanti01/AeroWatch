@@ -1,0 +1,7 @@
+# Native data validation environment for read-only local snapshot reproduction
+great-expectations==1.1.0
+numpy==1.26.4
+pandas==2.1.4
+deltalake==1.7.0
+pyarrow==18.1.0
+tzdata==2026.6

@@ -1,0 +1,263 @@
+﻿{
+  "gx_version": "1.1.0",
+  "suites": 6,
+  "checkpoints": 6,
+  "validation_definitions": 6,
+  "validations": [
+    {
+      "dataset": "enriched",
+      "version": 5,
+      "rows": 267368,
+      "success": 5,
+      "url": "/gx/validations/aerowatch_enriched_577baf5e10/enriched__865fb16126714c088b04af7cae1bc115/20261220T160003.509961Z/aerowatch_pandas-enriched.html"
+    },
+    {
+      "dataset": "opensky_observations",
+      "version": 7,
+      "rows": 267368,
+      "success": 9,
+      "url": "/gx/validations/aerowatch_opensky_observations_41f563fefe/opensky_observations__250f5b500db44adcbf8c2c477103ecf2/20261220T160002.812387Z/aerowatch_pandas-opensky_observations.html"
+    },
+    {
+      "dataset": "opensky_stream",
+      "version": 7,
+      "rows": 89,
+      "success": 7,
+      "url": "/gx/validations/aerowatch_opensky_stream_2f39e35969/opensky_stream__318d2fa0e25e4d78922112b042657531/20261220T160002.048869Z/aerowatch_pandas-opensky_stream.html"
+    },
+    {
+      "dataset": "opensky_history",
+      "version": 7,
+      "rows": 267520,
+      "success": 7,
+      "url": "/gx/validations/aerowatch_opensky_history_2f39e35969/opensky_history__c6baf71f247f45408d2c0ff325f175b6/20261220T160001.576463Z/aerowatch_pandas-opensky_history.html"
+    },
+    {
+      "dataset": "metar",
+      "version": 5,
+      "rows": 5299,
+      "success": 4,
+      "url": "/gx/validations/aerowatch_metar_ce2e750775/metar__a55e4154cd154daa827c8ef7985c184a/20261220T160001.235988Z/aerowatch_pandas-metar.html"
+    },
+    {
+      "dataset": "airports",
+      "version": 5,
+      "rows": 86581,
+      "success": 4,
+      "url": "/gx/validations/aerowatch_airports_47e231ffaf/airports__4ef0286f11044b6696811dc384b61090/20261220T155849.603808Z/aerowatch_pandas-airports.html"
+    }
+  ],
+  "legacy": 12,
+  "quarantine": [
+    {
+      "table": "quarantine/ourairports",
+      "version": 1,
+      "rows": 0,
+      "reason_source": "Reconstructed from original predicate",
+      "reasons": [],
+      "sample": []
+    },
+    {
+      "table": "quarantine/metar",
+      "version": 5,
+      "rows": 19,
+      "reason_source": "Reconstructed from original predicate",
+      "reasons": [
+        {
+          "reason": "latitude hors bornes [-90, 90] ou absente",
+          "count": 19
+        }
+      ],
+      "sample": [
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQFU",
+          "observed_at": "2026-12-18T21:10:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQEP",
+          "observed_at": "2026-12-18T21:10:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQFT",
+          "observed_at": "2026-12-18T21:10:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQFW",
+          "observed_at": "2026-12-18T21:10:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQER",
+          "observed_at": "2026-12-18T21:10:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQEN",
+          "observed_at": "2026-12-18T21:10:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQEV",
+          "observed_at": "2026-12-18T21:10:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQFB",
+          "observed_at": "2026-12-18T21:10:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "LETU",
+          "observed_at": "2026-12-18T21:00:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "OERS",
+          "observed_at": "2026-12-18T21:00:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "OEMN",
+          "observed_at": "2026-12-18T21:00:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "MGTU",
+          "observed_at": "2026-12-18T21:00:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQEY",
+          "observed_at": "2026-12-18T21:00:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "HKGO",
+          "observed_at": "2026-12-18T21:00:00+00:00",
+          "latitude": -99.999,
+          "longitude": -99.999
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "NCNS",
+          "observed_at": "2026-12-18T21:00:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KXIF",
+          "observed_at": "2026-12-18T20:55:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "KQEX",
+          "observed_at": "2026-12-18T20:50:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "ENUN",
+          "observed_at": "2026-12-18T20:50:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        },
+        {
+          "reasons": [
+            "latitude hors bornes [-90, 90] ou absente"
+          ],
+          "station_id": "MMGA",
+          "observed_at": "2026-12-18T20:40:00+00:00",
+          "latitude": -99.99,
+          "longitude": -99.99
+        }
+      ]
+    },
+    {
+      "table": "quarantine/opensky_history",
+      "version": 0,
+      "rows": 0,
+      "reason_source": "Stored rejection reason",
+      "reasons": [],
+      "sample": []
+    },
+    {
+      "table": "quarantine/opensky_stream",
+      "version": 0,
+      "rows": 0,
+      "reason_source": "Stored rejection reason",
+      "reasons": [],
+      "sample": []
+    }
+  ],
+  "native_negative_isolated": true
+}

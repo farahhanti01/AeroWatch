@@ -1,0 +1,81 @@
+[
+  {
+    "name": "historique all existing scores",
+    "status": "PASS",
+    "rows": 49268,
+    "max_score_error": 1.7763568394002505e-15,
+    "assignment_mismatches": 0
+  },
+  {
+    "name": "historique individual contributions",
+    "status": "PASS",
+    "score": 20.044832506309213,
+    "recomputed": 20.044832506309216,
+    "error": 3.552713678800501e-15,
+    "associated_alerts": 0
+  },
+  {
+    "name": "historique simulation baseline and changed vector",
+    "status": "PASS",
+    "baseline": 20.044832506309216,
+    "changed_distance": 20.074585201304288,
+    "changed_cluster": 3,
+    "alternate_center_simulation": {
+      "cluster": 0,
+      "distance": 2.423651445728339e-16
+    }
+  },
+  {
+    "name": "historique filter and ranking",
+    "status": "PASS",
+    "count": 1
+  },
+  {
+    "name": "historique PCA identity join",
+    "status": "PASS",
+    "sample": 1174,
+    "identified": 1174
+  },
+  {
+    "name": "flux all existing scores",
+    "status": "PASS",
+    "rows": 7,
+    "max_score_error": 2.220446049250313e-16,
+    "assignment_mismatches": 0
+  },
+  {
+    "name": "flux individual contributions",
+    "status": "PASS",
+    "score": 2.067157814496785,
+    "recomputed": 2.067157814496785,
+    "error": 0.0,
+    "associated_alerts": 2
+  },
+  {
+    "name": "flux simulation baseline and changed vector",
+    "status": "PASS",
+    "baseline": 2.067157814496785,
+    "changed_distance": 3.794393355047464,
+    "changed_cluster": 0,
+    "alternate_center_simulation": {
+      "cluster": 1,
+      "distance": 2.9893669801409083e-16
+    }
+  },
+  {
+    "name": "flux filter and ranking",
+    "status": "PASS",
+    "count": 1
+  },
+  {
+    "name": "flux PCA identity join",
+    "status": "PASS",
+    "sample": 7,
+    "identified": 7
+  },
+  {
+    "name": "invalid inputs rejected",
+    "status": "PASS",
+    "rejected": 3
+  }
+]

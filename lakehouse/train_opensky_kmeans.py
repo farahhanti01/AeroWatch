@@ -1,126 +1,98 @@
+from math import sqrt
+from pathlib import Path
+import json
+
+import mlflow
+from pyspark.ml import Pipeline, PipelineModel
 from pyspark.ml.clustering import KMeans
 from pyspark.ml.evaluation import ClusteringEvaluator
 from pyspark.ml.feature import StandardScaler, VectorAssembler
 from pyspark.sql import SparkSession, functions as F
-import mlflow
-from math import sqrt
 
-spark = (
-    SparkSession.builder
-    .appName("AeroWatch - K-means")
-    .config("spark.sql.session.timeZone", "UTC")
-    .config("spark.sql.shuffle.partitions", "8")
-    .getOrCreate()
-)
+BASE = "/app/data/delta/gold"
+spark = SparkSession.builder.appName("AeroWatch - K-means").config(
+    "spark.sql.session.timeZone","UTC").config("spark.sql.shuffle.partitions","8").getOrCreate()
 spark.sparkContext.setLogLevel("WARN")
+variables_ml = ["vitesse_moyenne_m_s","altitude_moyenne_m","variation_altitude_m","variation_cap_deg",
+                "variation_vitesse_m_s","duree_s","distance_km"]
 
-variables_ml = [
-    "vitesse_moyenne_m_s",
-    "altitude_moyenne_m",
-    "variation_altitude_m",
-    "variation_cap_deg",
-]
+def save_scores(scores):
+    scores.write.format("delta").mode("overwrite").option("overwriteSchema","true").save(f"{BASE}/opensky_trajectory_scores")
 
-try:
-    segments = spark.read.format("delta").load(
-        "/app/data/delta/gold/opensky_trajectory_segments"
-    )
-    complets = segments.dropna(subset=variables_ml)
-
-    # Choisir un instant de coupure autour de 80 % des fins de segment.
-    fins = complets.select(F.col("fin_utc").cast("long").alias("fin_s"))
-    seuils = fins.approxQuantile("fin_s", [0.8], 0)
-    if not seuils:
-        raise ValueError("Aucun segment complet pour K-means.")
-
-    coupure = F.timestamp_seconds(F.lit(int(seuils[0])))
-    train = complets.filter(F.col("fin_utc") < coupure)
-    test = complets.filter(F.col("debut_utc") >= coupure)
-
-    nb_train = train.count()
-    nb_test = test.count()
-    print(f"Segments d'entraînement : {nb_train}")
-    print(f"Segments d'évaluation : {nb_test}")
-
-    if nb_train < 4 or nb_test < 2:
-        raise ValueError("Pas assez de segments de chaque côté de la coupure.")
-
-    assembleur = VectorAssembler(inputCols=variables_ml, outputCol="brut")
-    train_vecteurs = assembleur.transform(train)
-    test_vecteurs = assembleur.transform(test)
-
-    scaler = StandardScaler(inputCol="brut", outputCol="features", withMean=True)
-    scaler_modele = scaler.fit(train_vecteurs)
-    train_prepare = scaler_modele.transform(train_vecteurs).cache()
-    test_prepare = scaler_modele.transform(test_vecteurs)
-
-    evaluateur = ClusteringEvaluator(metricName="silhouette")
-    essais = []
-
-    for k in (2, 3, 4):
-        modele = KMeans(k=k, seed=42).fit(train_prepare)
-        predictions = modele.transform(train_prepare)
-        if predictions.select("prediction").distinct().count() >= 2:
-            score = evaluateur.evaluate(predictions)
-            essais.append((score, k, modele))
-            print(f"k={k} | silhouette entraînement : {score:.4f}")
-
-    if not essais:
-        raise ValueError("K-means n'a trouvé aucun regroupement évaluable.")
-
-    _, meilleur_k, meilleur_modele = max(essais, key=lambda essai: essai[0])
-    predictions_test = meilleur_modele.transform(test_prepare)
-
-    print(f"k retenu : {meilleur_k}")
-    if predictions_test.select("prediction").distinct().count() >= 2:
-        print(f"Silhouette période récente : {evaluateur.evaluate(predictions_test):.4f}")
-    else:
-        print("Silhouette période récente : indisponible, un seul groupe prédit.")
-
-    predictions_test.groupBy("prediction").count().orderBy("prediction").show()
+def main():
+    segments = spark.read.format("delta").load(f"{BASE}/opensky_trajectory_segments")
+    version = spark.sql(f"DESCRIBE HISTORY delta.`{BASE}/opensky_trajectory_segments`").select("version").first()[0]
+    complete = segments.dropna(subset=variables_ml).cache()
+    total, n_complete = segments.count(), complete.count()
+    # Exclude segments crossing the temporal boundary from both sets.
+    cutoff = complete.select(F.col("fin_utc").cast("long").alias("epoch")).approxQuantile("epoch",[.8],0)
     mlflow.set_tracking_uri("file:///app/data/mlflow")
     mlflow.set_experiment("AeroWatch - K-means trajectoires")
+    with mlflow.start_run(run_name="sprint2-kmeans") as run:
+        mlflow.log_params({"seed":42,"variables":",".join(variables_ml),"delta_version":version,
+                          "cutoff_epoch":int(cutoff[0]) if cutoff else "unavailable"})
+        mlflow.log_metrics({"segments_total":total,"segments_complets":n_complete})
+        result = {"run_id":run.info.run_id,"total":total,"complete":n_complete,"delta_version":version}
+        empty = segments.limit(0).withColumn("prediction",F.lit(None).cast("int")).withColumn("score_atypicite",F.lit(None).cast("double"))
+        if cutoff:
+            boundary = F.timestamp_seconds(F.lit(int(cutoff[0])))
+            train = complete.where(F.col("fin_utc") < boundary).cache()
+            test = complete.where(F.col("debut_utc") >= boundary).cache()
+            n_train,n_test=train.count(),test.count()
+        else:
+            n_train,n_test=0,0
+        mlflow.log_metrics({"segments_entrainement":n_train,"segments_evaluation":n_test})
+        result.update(train=n_train,test=n_test)
+        trials=[]
+        evaluator=ClusteringEvaluator(metricName="silhouette")
+        if n_train >= 4 and n_test >= 2:
+            for k in (2,3,4):
+                if k >= n_train:
+                    continue
+                assembler=VectorAssembler(inputCols=variables_ml,outputCol="brut")
+                scaler=StandardScaler(inputCol="brut",outputCol="features",withMean=True)
+                model=Pipeline(stages=[assembler,scaler,KMeans(k=k,seed=42)]).fit(train)
+                preds=model.transform(train)
+                groups=preds.select("prediction").distinct().count()
+                if 2 <= groups < n_train:
+                    score=evaluator.evaluate(preds)
+                    trials.append((score,k,model))
+                    mlflow.log_metric(f"silhouette_entrainement_k{k}",score)
+        if not trials:
+            result["status"]="INSUFFICIENT_DATA"
+            mlflow.set_tag("evaluation_status","insufficient_data")
+            save_scores(empty)
+        else:
+            _,k,model=max(trials,key=lambda trial:trial[0])
+            mlflow.log_param("k_retenu",k)
+            model_path=Path("/app/data/raw/sprint2/models") / run.info.run_id
+            model.write().save(str(model_path))
+            mlflow.log_artifacts(str(model_path),artifact_path="spark_pipeline")
+            predictions=model.transform(test).cache()
+            reloaded=PipelineModel.load(str(model_path)).transform(test)
+            key=["icao24","debut_utc","fin_utc","prediction"]
+            if predictions.select(*key).exceptAll(reloaded.select(*key)).count() or reloaded.select(*key).exceptAll(predictions.select(*key)).count():
+                raise RuntimeError("Reloaded model predictions differ")
+            groups=predictions.select("prediction").distinct().count()
+            result.update(status="TRAINED",k=k,test_groups=groups,reload_equal=True,
+                          train_silhouettes={str(kk):s for s,kk,_ in trials})
+            if 2 <= groups < n_test:
+                result["test_silhouette"]=evaluator.evaluate(predictions)
+                mlflow.log_metric("silhouette_periode_recente",result["test_silhouette"])
+            else:
+                result["test_silhouette"]=None
+            mlflow.set_tag("evaluation_status","valid" if result["test_silhouette"] is not None else "unavailable_cluster_count")
+            centers=[center.tolist() for center in model.stages[-1].clusterCenters()]
+            @F.udf("double")
+            def score(features,prediction):
+                return sqrt(sum((v-c)**2 for v,c in zip(features,centers[prediction])))
+            scores=predictions.withColumn("score_atypicite",score("features","prediction")).drop("brut","features")
+            save_scores(scores)
+            result["scored"]=scores.count()
+        mlflow.log_dict(result,"validation.json")
+        print("ML_RESULT",json.dumps(result))
 
-    with mlflow.start_run(run_name="comparaison-kmeans"):
-        mlflow.log_params({
-            "k_retenu": meilleur_k,
-            "seed": 42,
-            "variables": ", ".join(variables_ml),
-            "coupure_epoch_utc": int(seuils[0]),
-        })
-        mlflow.log_metrics({
-            "segments_entrainement": nb_train,
-            "segments_evaluation": nb_test,
-        })
-
-        for score, k, _ in essais:
-            mlflow.log_metric(f"silhouette_entrainement_k{k}", score)
-
-        if predictions_test.select("prediction").distinct().count() >= 2:
-            mlflow.log_metric(
-                "silhouette_periode_recente",
-                evaluateur.evaluate(predictions_test),
-            )
-
-        print(f"Essai MLflow enregistré : {mlflow.active_run().info.run_id}")
-        centres = [centre.tolist() for centre in meilleur_modele.clusterCenters()]
-
-    def distance_au_centre(features, prediction):
-        centre = centres[prediction]
-        return sqrt(sum((valeur - moyenne) ** 2 for valeur, moyenne in zip(features, centre)))
-
-    calculer_distance = F.udf(distance_au_centre, "double")
-    scores = predictions_test.withColumn(
-        "score_atypicite",
-        calculer_distance(F.col("features"), F.col("prediction")),
-    ).drop("brut", "features")
-
-    destination = "/app/data/delta/gold/opensky_trajectory_scores"
-    scores.write.format("delta").mode("overwrite").save(destination)
-
-    print(f"Segments notés : {scores.count()}")
-    scores.select("icao24", "fin_utc", "prediction", "score_atypicite").orderBy(
-        F.col("score_atypicite").desc()
-    ).show(5, truncate=False)
+try:
+    main()
 finally:
     spark.stop()

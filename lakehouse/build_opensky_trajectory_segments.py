@@ -24,6 +24,7 @@ try:
         )
     ).over(ordre)
     ecart_cap = F.abs(F.col("cap_deg") - F.col("precedente.cap_deg"))
+    haversine = F.pow(F.sin(F.radians(F.col("latitude") - F.col("precedente.latitude")) / 2), 2) + F.cos(F.radians("latitude")) * F.cos(F.radians(F.col("precedente.latitude"))) * F.pow(F.sin(F.radians(F.col("longitude") - F.col("precedente.longitude")) / 2), 2)
     segments = (
         positions.withColumn("precedente", position_precedente)
         .withColumn("duree_s", F.col("position_time") - F.col("precedente.position_time"))
@@ -33,6 +34,8 @@ try:
             F.col("precedente.position_at").alias("debut_utc"),
             F.col("position_at").alias("fin_utc"),
             "duree_s",
+            (6371.0088 * 2 * F.asin(F.sqrt(F.least(F.lit(1.0), F.greatest(F.lit(0.0), haversine))))).alias("distance_km"),
+            (F.col("vitesse_m_s") - F.col("precedente.vitesse_m_s")).alias("variation_vitesse_m_s"),
             F.col("precedente.latitude").alias("latitude_depart"),
             F.col("precedente.longitude").alias("longitude_depart"),
             F.col("latitude").alias("latitude_arrivee"),

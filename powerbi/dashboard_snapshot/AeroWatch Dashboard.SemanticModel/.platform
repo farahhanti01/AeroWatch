@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AeroWatch Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "110b10a1-f1fb-464a-8038-2a91c802a3a1"
+  }
+}

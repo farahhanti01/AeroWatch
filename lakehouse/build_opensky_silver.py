@@ -1,4 +1,5 @@
 import sys
+from quality_gate import publish_validated
 
 from pyspark.sql import SparkSession, Window, functions as F
 
@@ -82,7 +83,7 @@ try:
     print(f"Lignes retirées lors de la consolidation : {lignes_retirees}")
 
     output_path = f"{base}/opensky_observations"
-    observations.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(output_path)
+    publish_validated(observations, "opensky_observations", output_path)
 
     resultat = spark.read.format("delta").load(output_path)
     resultat.groupBy("source").count().orderBy("source").show()

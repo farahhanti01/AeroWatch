@@ -1,0 +1,139 @@
+{
+  "results": [
+    {
+      "name": "01_models_and_kpi",
+      "status": "PASS"
+    },
+    {
+      "name": "02_pca_filter_zoom_selection",
+      "status": "PASS"
+    },
+    {
+      "name": "04_historical_explain_nav",
+      "status": "PASS"
+    },
+    {
+      "name": "05_stream_simulation_and_alerts",
+      "status": "PASS"
+    },
+    {
+      "name": "06_unknown_segment_and_empty",
+      "status": "PASS"
+    },
+    {
+      "name": "03_investigation_filter_csv",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "responses": [
+    {
+      "status": 200,
+      "action": "overview",
+      "model": "flux",
+      "response_ms": 782
+    },
+    {
+      "status": 200,
+      "action": "overview",
+      "model": "historique",
+      "response_ms": 1038
+    },
+    {
+      "status": 200,
+      "action": "overview",
+      "model": "flux",
+      "response_ms": 934
+    },
+    {
+      "status": 200,
+      "action": "overview",
+      "model": "historique",
+      "response_ms": 1327
+    },
+    {
+      "status": 200,
+      "action": "explain",
+      "model": "historique",
+      "response_ms": 954
+    },
+    {
+      "status": 429,
+      "action": "list",
+      "model": "flux",
+      "error": "Deux analyses sont déjà en cours. Réessayez."
+    },
+    {
+      "status": 200,
+      "action": "explain",
+      "model": "historique",
+      "response_ms": 1128
+    },
+    {
+      "status": 200,
+      "action": "explain",
+      "model": "historique",
+      "response_ms": 1035
+    },
+    {
+      "status": 200,
+      "action": "explain",
+      "model": "historique",
+      "response_ms": 991
+    },
+    {
+      "status": 200,
+      "action": "explain",
+      "model": "flux",
+      "response_ms": 829
+    },
+    {
+      "status": 200,
+      "action": "simulate",
+      "model": "flux",
+      "response_ms": 810
+    },
+    {
+      "status": 200,
+      "action": "simulate",
+      "model": "flux",
+      "response_ms": 790
+    },
+    {
+      "status": 200,
+      "action": "list",
+      "model": "historique",
+      "response_ms": 1011
+    },
+    {
+      "status": 400,
+      "action": "explain",
+      "model": "historique",
+      "error": "Segment absent ou identifiant ambigu"
+    },
+    {
+      "status": 200,
+      "action": "list",
+      "model": "flux",
+      "response_ms": 693
+    },
+    {
+      "status": 200,
+      "action": "list",
+      "model": "flux",
+      "response_ms": 670
+    },
+    {
+      "status": 200,
+      "action": "explain",
+      "model": "flux",
+      "response_ms": 748
+    },
+    {
+      "status": 200,
+      "action": "list",
+      "model": "flux",
+      "response_ms": 687
+    }
+  ]
+}

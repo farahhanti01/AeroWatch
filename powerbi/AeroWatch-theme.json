@@ -1,0 +1,85 @@
+{
+  "name": "AeroWatch Operations",
+  "dataColors": [
+    "#42C4E7",
+    "#65D6A6",
+    "#F1BB6E",
+    "#977AE8",
+    "#EF7886",
+    "#8DB8E5"
+  ],
+  "background": "#0B1827",
+  "foreground": "#E6EEF7",
+  "tableAccent": "#42C4E7",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#E6EEF7"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#142739"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E6EEF7"
+              }
+            }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#A9C1D3"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "textClasses": {
+    "callout": {
+      "color": "#E6EEF7",
+      "fontFace": "Segoe UI",
+      "fontSize": 30
+    },
+    "title": {
+      "color": "#E6EEF7",
+      "fontFace": "Segoe UI",
+      "fontSize": 13
+    },
+    "header": {
+      "color": "#E6EEF7",
+      "fontFace": "Segoe UI",
+      "fontSize": 12
+    },
+    "label": {
+      "color": "#E6EEF7",
+      "fontFace": "Segoe UI",
+      "fontSize": 11
+    }
+  }
+}

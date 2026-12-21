@@ -1,0 +1,84 @@
+{
+  "run_id": "25c948cd18ab421f919ceb2719a7e8e8",
+  "feature_version": 1,
+  "splits": {
+    "validation": 46938,
+    "test": 49268,
+    "train": 144126
+  },
+  "k": 4,
+  "validation_silhouettes": {
+    "2": 0.3017637058423562,
+    "3": 0.4033363629028444,
+    "4": 0.40962021667692317
+  },
+  "train_silhouette": 0.39186917622023737,
+  "test_silhouette": 0.4079285446832562,
+  "validation_seed_ari": 0.49846937846671896,
+  "test_clusters": [
+    {
+      "prediction": 0,
+      "count": 19154
+    },
+    {
+      "prediction": 1,
+      "count": 16805
+    },
+    {
+      "prediction": 2,
+      "count": 11215
+    },
+    {
+      "prediction": 3,
+      "count": 2094
+    }
+  ],
+  "test_distance_quantiles": {
+    "p50": 1.4118301757084932,
+    "p95": 3.6546503976640414,
+    "p99": 5.331748205150526
+  },
+  "cluster_interpretation": [
+    {
+      "prediction": 0,
+      "n": 19154,
+      "mean_speed_mps": 189.51513768142445,
+      "mean_turn_deg": 5.187628031207852,
+      "mean_acceleration_mps2": -0.006235062152543508,
+      "mean_duration_s": 75.00391563119975,
+      "mean_distance": 1.3012457760228189
+    },
+    {
+      "prediction": 1,
+      "n": 16805,
+      "mean_speed_mps": 196.74118868014986,
+      "mean_turn_deg": 4.025034446606678,
+      "mean_acceleration_mps2": -0.045067353557427074,
+      "mean_duration_s": 75.0,
+      "mean_distance": 1.1634531697713688
+    },
+    {
+      "prediction": 2,
+      "n": 11215,
+      "mean_speed_mps": 68.81880580783141,
+      "mean_turn_deg": 29.418936986649175,
+      "mean_acceleration_mps2": -0.05842715935968182,
+      "mean_duration_s": 75.19393669193045,
+      "mean_distance": 2.270762749875506
+    },
+    {
+      "prediction": 3,
+      "n": 2094,
+      "mean_speed_mps": 55.47005835212745,
+      "mean_turn_deg": 62.8476001344549,
+      "mean_acceleration_mps2": 0.06609247975158053,
+      "mean_duration_s": 171.81232091690543,
+      "mean_distance": 4.60314954270105
+    }
+  ],
+  "test_unseen_aircraft_segments": 7845,
+  "reload_equal": true,
+  "scores_fingerprint": "1710879377874257031284",
+  "scored": 49268,
+  "coverage_of_eligible_test": 1.0
+}

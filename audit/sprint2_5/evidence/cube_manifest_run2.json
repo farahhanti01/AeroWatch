@@ -1,0 +1,313 @@
+{
+  "source_version": 4,
+  "baseline": {
+    "position_count": 267368,
+    "distinct_aircraft": 2349,
+    "speed_count": 88,
+    "weather_matches": 58,
+    "airport_matches": 267323
+  },
+  "source_counts": {
+    "flux": 88,
+    "historique": 267280
+  },
+  "tables": {
+    "air_traffic_cube": {
+      "rows": 675,
+      "key": [
+        "grouping_mask",
+        "jour_utc",
+        "region_id",
+        "source"
+      ],
+      "schema": [
+        [
+          "jour_utc",
+          "date"
+        ],
+        [
+          "region_id",
+          "string"
+        ],
+        [
+          "source",
+          "string"
+        ],
+        [
+          "grouping_mask",
+          "bigint"
+        ],
+        [
+          "position_count",
+          "bigint"
+        ],
+        [
+          "distinct_aircraft",
+          "bigint"
+        ],
+        [
+          "speed_count",
+          "bigint"
+        ],
+        [
+          "speed_sum_mps",
+          "double"
+        ],
+        [
+          "average_speed_mps",
+          "double"
+        ],
+        [
+          "weather_matches",
+          "bigint"
+        ],
+        [
+          "airport_matches",
+          "bigint"
+        ]
+      ],
+      "subtotals": [
+        {
+          "grouping_mask": 0,
+          "cells": 272,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 1,
+          "cells": 272,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 2,
+          "cells": 32,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 3,
+          "cells": 32,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 4,
+          "cells": 32,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 5,
+          "cells": 32,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 6,
+          "cells": 2,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 7,
+          "cells": 1,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        }
+      ],
+      "version": 4
+    },
+    "air_traffic_rollup": {
+      "rows": 702,
+      "key": [
+        "grouping_mask",
+        "month_utc",
+        "jour_utc",
+        "time_id"
+      ],
+      "schema": [
+        [
+          "month_utc",
+          "date"
+        ],
+        [
+          "jour_utc",
+          "date"
+        ],
+        [
+          "time_id",
+          "bigint"
+        ],
+        [
+          "grouping_mask",
+          "bigint"
+        ],
+        [
+          "position_count",
+          "bigint"
+        ],
+        [
+          "distinct_aircraft",
+          "bigint"
+        ],
+        [
+          "speed_count",
+          "bigint"
+        ],
+        [
+          "speed_sum_mps",
+          "double"
+        ],
+        [
+          "average_speed_mps",
+          "double"
+        ],
+        [
+          "weather_matches",
+          "bigint"
+        ],
+        [
+          "airport_matches",
+          "bigint"
+        ]
+      ],
+      "subtotals": [
+        {
+          "grouping_mask": 0,
+          "cells": 667,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 1,
+          "cells": 32,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 3,
+          "cells": 2,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 7,
+          "cells": 1,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        }
+      ],
+      "version": 3
+    },
+    "air_traffic_grouping_sets": {
+      "rows": 850,
+      "key": [
+        "grouping_mask",
+        "region_id",
+        "airport_id"
+      ],
+      "schema": [
+        [
+          "region_id",
+          "string"
+        ],
+        [
+          "airport_id",
+          "bigint"
+        ],
+        [
+          "grouping_mask",
+          "bigint"
+        ],
+        [
+          "position_count",
+          "bigint"
+        ],
+        [
+          "distinct_aircraft",
+          "bigint"
+        ],
+        [
+          "speed_count",
+          "bigint"
+        ],
+        [
+          "speed_sum_mps",
+          "double"
+        ],
+        [
+          "average_speed_mps",
+          "double"
+        ],
+        [
+          "weather_matches",
+          "bigint"
+        ],
+        [
+          "airport_matches",
+          "bigint"
+        ]
+      ],
+      "subtotals": [
+        {
+          "grouping_mask": 0,
+          "cells": 463,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 1,
+          "cells": 32,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 2,
+          "cells": 354,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        },
+        {
+          "grouping_mask": 3,
+          "cells": 1,
+          "position_count": 267368,
+          "speed_count": 88,
+          "weather_matches": 58,
+          "airport_matches": 267323
+        }
+      ],
+      "version": 3
+    }
+  }
+}

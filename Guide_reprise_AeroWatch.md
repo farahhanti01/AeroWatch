@@ -1,5 +1,7 @@
 # Guide de reprise AeroWatch
 
+> Checkpoint Sprint 3.6 : [guide de reprise de l’équipe](docs/REPRISE_EQUIPE.md), démonstration Snapshot et infrastructure séparée.
+
 **Équipe** · Farah HANTI, Mohammed Soulimani et Ahmed MASBAH  
 **Point de reprise** · 6 décembre 2026  
 **Périmètre** · Lakehouse OpenSky, qualité des données, alertes et orchestration Airflow.
@@ -317,3 +319,19 @@ Invoke-RestMethod "http://localhost:8081/jobs/$jobId/exceptions" | ConvertTo-Jso
 ## Vérifications complémentaires sur la collecte
 
 Le collecteur des essais du 29 novembre effectuait un appel par lancement. Si la collecte périodique fait partie de la démonstration finale, vérifier sa configuration actuelle, la gestion des erreurs et la conservation des paramètres d’accès hors Git. Pour le rejeu, utiliser un échantillon d’entrée stable.
+
+## Sécurité après Sprint 2.5 (installation locale existante)
+
+Le compte du connecteur alert-rules utilise désormais aerowatch_cdc, dédié à SELECT et REPLICATION. La publication et le slot aerowatch_alert_rules existants sont conservés. Les sections de configuration initiale ci-dessus décrivent la recette historique; pour le connecteur déjà migré, ne pas les rejouer. Les mots de passe actifs sont dans .env, ignoré par Git. La variable AEROWATCH_POSTGRES_PASSWORD est utilisée par Compose lors de l'initialisation PostgreSQL; AEROWATCH_CDC_PASSWORD correspond au connecteur. Aucune recréation du volume ni du connecteur n'est requise pour la reprise.
+
+```powershell
+# Afficher uniquement des paramètres non sensibles du connecteur
+$c = Invoke-RestMethod http://localhost:8083/connectors/alert-rules/config
+$c.'database.user'
+$c.'slot.name'
+$c.'publication.name'
+Invoke-RestMethod http://localhost:8083/connectors/alert-rules/status
+docker compose -p aerowatch-recette exec -T postgres psql -U aerowatch -d aerowatch -c "SELECT rolname,rolsuper,rolreplication FROM pg_roles WHERE rolname IN ('aerowatch','aerowatch_cdc');"
+```
+
+Pour les détails de validation et du retour arrière, voir audit/sprint2_5/06_GUIDE_VISUALISATION.md et les scripts security_change.ps1/security_rollback.ps1. Ne pas réutiliser les anciens identifiants historiques.

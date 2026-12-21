@@ -1,0 +1,4 @@
+﻿services:
+  spark-cdc-archive:
+    volumes:
+      - ./data/raw/recette-ivy:/tmp/.ivy2

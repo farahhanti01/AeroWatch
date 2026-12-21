@@ -1,0 +1,25 @@
+﻿# AeroWatch · 06B · Problèmes et blocages identifiés
+
+Révision 3df57ab, recette réelle 17–18 décembre 2026. Les corrections fonctionnelles sont réservées à la phase de développement.
+
+| ID problème | Observation et impact | Cause établie / état | Travail potentiel |
+| --- | --- | --- | --- |
+| P-01 | Accès Docker/WSL/CIM refusés depuis terminal restreint le 17 décembre | Moteur disponible hors restriction, environnement fonctionnel. Résolu par autorisation du terminal pour les commandes Docker. | Documenter terminal et permissions minimales; aucune installation système. |
+| P-02 | Téléchargement groupé de cinq images interrompu sur authentification | Réessais individuels réussis pour les images déclarées. Airflow construit en 1241 s. | Épingler versions et préparer images avant démo si temps. |
+| P-03 | HTTP 404 au premier essai CDC | Connecteur finalement présent et RUNNING à la reprise; course de disponibilité probable. | Vérifier readiness et statut avec retry borné. |
+| P-04 | Flink tombe en FAILED lors du DELETE, puis échoue au redémarrage | **Prouvé** : tombstone null Kafka, NPE SimpleStringSchema.deserialize; NoRestartBackoffTimeStrategy. Reprise earliest relit le même événement. [Exception](evidence/R05_delete_exception.json) [Restart](evidence/R05_restart_exception.json) | Désérialisation null-safe, traitement explicite des op d/c/u/r, règle supprimée invalidée, DLQ pour JSON invalides, checkpoint/restart. Test sans effacer le topic historique. P0 avant intégration sorties Kafka. |
+| P-05 | Correspondance exacte archive Java/classes non établie | Différences octet et javap entre JARs et target/classes. Le JAR livré a réellement exécuté le test dynamique. | Construire en espace isolé à partir des sources, Java 17, comparer comportements et enregistrer artefact/hachage. |
+| P-06 | ML non entraînable sur le premier état Bronze | 40 segments complets, 31 train/0 test avant rattrapage, seuil temporel au sein de la dernière vague. [Résultat](evidence/R09_lakehouse.json) | Utiliser les 23 messages déjà collectés; mesurer de nouveau. Si insuffisant, documenter blocage; stratégie de corpus autorisé distinct et séparation temporelle à discuter. |
+| P-07 | Première tentative Airflow échoue dès Silver historique avec cache partagé | **Prouvé** : Permission denied sur /tmp/.ivy2/cache/resolved-*.xml. Configuration runtime de recette partagée avec Spark; utilisateur Airflow distinct. [Log](evidence/R08_run1_failure_start.log) | Retirer le bind Ivy pour Airflow et préparer son cache interne dans le conteneur, préserver volume d'état. Aucun changement DAG/Dockerfile. |
+| P-08 | PowerShell refuse le lancement direct des fichiers .ps1; premier trigger Bash reçoit un CR dans le DAG ID | Contrainte terminal, pas défaut du code AeroWatch. Commandes passées directement; déclencheur de recette Python fournit argv sans CR. [Premier trigger](evidence/R08_run1_trigger.log) | Guide PowerShell et CLI robustes, conserver preuve. |
+| P-09 | Secret de développement visible dans Compose et gouvernance partielle | Présence vérifiée compose.yaml L73. Valeur non reproduite. | Variables runtime hors Git, contrôler accès, catalogue/lignage et rétention; décider rotation locale. |
+| P-10 | Fabric Trial et documents pédagogiques non confirmés | Fabric exclu par décision utilisateur; R01 demeure bloqué sur validation de fiche/participation. | Architecture locale A+D, réunir preuves académiques, Power BI Desktop. |
+
+Les limites statiques restantes (sorties Flink non persistées, DLQ, event time, enrichissements, Gold dimensionnel, BI) restent tracées dans la matrice 04. Ces écarts ne sont pas présentés comme des pannes de tests non exécutables.
+
+## Résolution et limites après les deux runs stables
+
+- P-07 résolu par cache Ivy interne et écriture groupe 0 sur sorties générées, sans modifier DAG, Dockerfile ou scripts. Le second problème de droits était lié à la propriété UID 185 des tables produites dans Spark et à l'utilisateur Airflow UID 50000. [Permissions](evidence/R08_delta_permissions.txt). Deux runs Airflow de neuf tâches réussies.
+- P-06 résolu pour l'exécution du modèle par rattrapage des messages réels déjà disponibles. Avec 55 segments complets, 43 train/7 test, modèle K=4 et scores disponibles. Limite réelle : un seul cluster prédit dans le test, silhouette test non calculable. Aucun modèle ou scaler sérialisé; MLflow ne récupère pas automatiquement Git SHA (Git non présent dans le conteneur Airflow). Les preuves et la référence sont enregistrées dans les audits. Une évaluation plus robuste réclame un jeu temporel distinct plus riche, sans dupliquer artificiellement les résultats.
+- MLflow UI initialement incapable de créer le dossier models sur montage readonly. Création du dossier vide dans le stockage de recette puis redémarrage de l'UI = HTTP 200. Aucun run altéré.
+- La supervision historique est disponible avec une période absolue du 17 décembre. Le collecteur est arrêté, donc la cible actuelle peut être DOWN tandis que les mesures de recette sont conservées. Ne pas confondre données anciennes avec panne de la collecte mesurée.

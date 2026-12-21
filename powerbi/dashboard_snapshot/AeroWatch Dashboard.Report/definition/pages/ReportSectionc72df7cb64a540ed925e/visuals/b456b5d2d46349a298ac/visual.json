@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b456b5d2d46349a298ac",
+  "position": {
+    "x": 20,
+    "y": 185,
+    "z": 0,
+    "height": 325,
+    "width": 1400,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trafic quotidien"
+                    }
+                  },
+                  "Property": "Jour UTC"
+                }
+              },
+              "queryRef": "Trafic quotidien.Jour UTC",
+              "nativeQueryRef": "Jour UTC",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trafic quotidien"
+                    }
+                  },
+                  "Property": "Positions par jour"
+                }
+              },
+              "queryRef": "Trafic quotidien.Positions par jour",
+              "nativeQueryRef": "Positions par jour"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observations par jour UTC'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

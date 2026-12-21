@@ -1,0 +1,2 @@
+﻿Fond de carte Natural Earth 1:110m, domaine public. Source : https://www.naturalearthdata.com/about/terms-of-use/ ; données https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson . Propriétés de libellés réduites pour la distribution locale. Frontières cartographiques indicatives.
+Fond 1:50m : https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson . Domaine public (mêmes conditions Natural Earth), propriétés de libellés conservées. Fond 1:110m disponible en secours.

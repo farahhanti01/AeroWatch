@@ -1,0 +1,219 @@
+[
+  {
+    "scenario": "hex historical all",
+    "status": "PASS",
+    "request": {
+      "kind": "density",
+      "source": "historique",
+      "shape": "hex",
+      "size": 1
+    },
+    "total": {
+      "observations": 267280,
+      "aircraft": 2317,
+      "cells": 10,
+      "shape": "hex",
+      "size": 1
+    },
+    "returned": 10,
+    "query_ms": 97.9,
+    "prepare_ms": 63.5
+  },
+  {
+    "scenario": "square all source",
+    "status": "PASS",
+    "request": {
+      "kind": "density",
+      "shape": "square",
+      "size": 1
+    },
+    "total": {
+      "observations": 267368,
+      "aircraft": 2349,
+      "cells": 32,
+      "shape": "square",
+      "size": 1
+    },
+    "returned": 32,
+    "query_ms": 69.6,
+    "prepare_ms": 56.5
+  },
+  {
+    "scenario": "viewport streaming 0.25 degree hex",
+    "status": "PASS",
+    "request": {
+      "kind": "density",
+      "source": "flux",
+      "shape": "hex",
+      "size": 0.25,
+      "bounds": [
+        -12,
+        30,
+        -6,
+        36
+      ]
+    },
+    "total": {
+      "observations": 57,
+      "aircraft": 23,
+      "cells": 34,
+      "shape": "hex",
+      "size": 0.25
+    },
+    "returned": 34,
+    "query_ms": 40.4,
+    "prepare_ms": 61.3
+  },
+  {
+    "scenario": "viewport altitude speed UTC",
+    "status": "PASS",
+    "request": {
+      "kind": "density",
+      "source": "flux",
+      "shape": "square",
+      "size": 0.5,
+      "bounds": [
+        -12,
+        30,
+        -6,
+        36
+      ],
+      "minAltitude": 10000,
+      "minSpeed": 220,
+      "start": "2026-12-17",
+      "end": "2026-12-17"
+    },
+    "total": {
+      "observations": 32,
+      "aircraft": 13,
+      "cells": 16,
+      "shape": "square",
+      "size": 0.5
+    },
+    "returned": 16,
+    "query_ms": 44.4,
+    "prepare_ms": 61.5
+  },
+  {
+    "scenario": "missing historical measured altitude",
+    "status": "PASS",
+    "request": {
+      "kind": "density",
+      "source": "historique",
+      "minAltitude": 1
+    },
+    "total": {
+      "observations": 0,
+      "aircraft": 0,
+      "cells": 0,
+      "shape": "hex",
+      "size": 1
+    },
+    "returned": 0,
+    "query_ms": 44.1,
+    "prepare_ms": 58.6
+  },
+  {
+    "scenario": "latest bounded aircraft",
+    "status": "PASS",
+    "request": {
+      "kind": "points",
+      "source": "historique",
+      "limit": 100
+    },
+    "total": {
+      "observations": 267280,
+      "aircraft": 2317,
+      "sampling": "Dernière position observée de chaque appareil dans le périmètre ; tri UTC décroissant."
+    },
+    "returned": 100,
+    "query_ms": 223.4,
+    "prepare_ms": 56.1
+  },
+  {
+    "scenario": "bounded airports viewport",
+    "status": "PASS",
+    "request": {
+      "kind": "airports",
+      "bounds": [
+        -12,
+        30,
+        -6,
+        36
+      ],
+      "limit": 50
+    },
+    "total": {
+      "matched": 24
+    },
+    "returned": 24,
+    "query_ms": 23.3,
+    "prepare_ms": 58.4
+  },
+  {
+    "scenario": "actual segment endpoints",
+    "status": "PASS",
+    "request": {
+      "kind": "segments",
+      "limit": 100
+    },
+    "total": {
+      "matched": 32,
+      "geolocated": 32,
+      "sampling": "25 scores les plus élevés par modèle (maximum)"
+    },
+    "returned": 32,
+    "query_ms": 27.9,
+    "prepare_ms": 196.9
+  },
+  {
+    "scenario": "same cell analytics reconciliation",
+    "status": "PASS",
+    "request": {
+      "kind": "density",
+      "source": "flux",
+      "bounds": [
+        -12,
+        30,
+        -6,
+        36
+      ],
+      "shape": "hex",
+      "size": 0.25,
+      "minAltitude": 10000,
+      "minSpeed": 220,
+      "start": "2026-12-17",
+      "end": "2026-12-17"
+    },
+    "total": {
+      "observations": 32,
+      "aircraft": 13,
+      "cells": 19,
+      "shape": "hex",
+      "size": 0.25
+    },
+    "returned": 19,
+    "query_ms": 53.8,
+    "prepare_ms": 63.7
+  },
+  {
+    "scenario": "reject arbitrary SQL",
+    "status": "PASS",
+    "expected_rejection": true
+  },
+  {
+    "scenario": "reject invalid bbox",
+    "status": "PASS",
+    "expected_rejection": true
+  },
+  {
+    "scenario": "reject invalid size",
+    "status": "PASS",
+    "expected_rejection": true
+  },
+  {
+    "scenario": "reject limit above 500",
+    "status": "PASS",
+    "expected_rejection": true
+  }
+]

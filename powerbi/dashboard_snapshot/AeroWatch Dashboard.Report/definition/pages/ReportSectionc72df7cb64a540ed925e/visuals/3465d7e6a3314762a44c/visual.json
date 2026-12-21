@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "3465d7e6a3314762a44c",
+  "position": {
+    "x": 20,
+    "y": 530,
+    "z": 0,
+    "height": 350,
+    "width": 1400,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trafic géographique"
+                    }
+                  },
+                  "Property": "Région"
+                }
+              },
+              "queryRef": "Trafic géographique.Région",
+              "nativeQueryRef": "Région",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trafic géographique"
+                    }
+                  },
+                  "Property": "Positions par région"
+                }
+              },
+              "queryRef": "Trafic géographique.Positions par région",
+              "nativeQueryRef": "Positions par région"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Positions par cellule géographique'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

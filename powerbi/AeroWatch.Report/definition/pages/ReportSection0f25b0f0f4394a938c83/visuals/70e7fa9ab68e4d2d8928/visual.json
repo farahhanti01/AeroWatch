@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "70e7fa9ab68e4d2d8928",
+  "position": {
+    "x": 690,
+    "y": 180,
+    "z": 5000,
+    "width": 730,
+    "height": 680,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight_anomalies"
+                    }
+                  },
+                  "Property": "icao24"
+                }
+              },
+              "queryRef": "fact_flight_anomalies.icao24",
+              "nativeQueryRef": "icao24"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight_anomalies"
+                    }
+                  },
+                  "Property": "anomaly_type"
+                }
+              },
+              "queryRef": "fact_flight_anomalies.anomaly_type",
+              "nativeQueryRef": "anomaly_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight_anomalies"
+                    }
+                  },
+                  "Property": "observed_speed_mps"
+                }
+              },
+              "queryRef": "fact_flight_anomalies.observed_speed_mps",
+              "nativeQueryRef": "observed_speed_mps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight_anomalies"
+                    }
+                  },
+                  "Property": "threshold_mps"
+                }
+              },
+              "queryRef": "fact_flight_anomalies.threshold_mps",
+              "nativeQueryRef": "threshold_mps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flight_anomalies"
+                    }
+                  },
+                  "Property": "score_atypicite"
+                }
+              },
+              "queryRef": "fact_flight_anomalies.score_atypicite",
+              "nativeQueryRef": "score_atypicite"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Événements'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

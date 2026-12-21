@@ -7,3 +7,17 @@ data/delta/
 checkpoints/
 data/replay/
 data/mlflow/
+flink/target/sprint1/
+web-next/node_modules/
+web-next/.next/
+web-next/*.tsbuildinfo
+web-next/.env.local
+powerbi/**/.pbi/
+web-next/.data-venv/
+web-next/.gx-venv/
+
+# Local credentials, build products and restricted validation evidence.
+.env.*
+!.env.example
+flink/target/
+audit/**/evidence/**

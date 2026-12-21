@@ -37,6 +37,43 @@ services:
       - "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog"
       - /app/ingestion/streaming/load_opensky_stream.py
 
+  spark-flink-results:
+    extends:
+      service: spark-stream
+    environment:
+      AEROWATCH_OUTPUT_PREFIX: "${AEROWATCH_OUTPUT_PREFIX:-aviation}"
+      AEROWATCH_FLINK_DELTA_ROOT: "${AEROWATCH_FLINK_DELTA_ROOT:-/app/data/delta/bronze/flink_events}"
+      AEROWATCH_FLINK_RESULT_CHECKPOINT: "${AEROWATCH_FLINK_RESULT_CHECKPOINT:-/app/checkpoints/flink_results}"
+    command:
+      - --master
+      - "local[2]"
+      - --packages
+      - "io.delta:delta-spark_2.12:3.2.0,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3"
+      - --conf
+      - "spark.jars.ivy=/tmp/.ivy2"
+      - --conf
+      - "spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension"
+      - --conf
+      - "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog"
+      - /app/ingestion/streaming/load_flink_results.py
+
+  spark-cdc-archive:
+    extends:
+      service: spark-stream
+    environment:
+      AEROWATCH_RULES_TOPIC: "${AEROWATCH_RULES_TOPIC:-aerowatch.public.alert_rules}"
+    command:
+      - --master
+      - "local[2]"
+      - --packages
+      - "io.delta:delta-spark_2.12:3.2.0,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3"
+      - --conf
+      - "spark.jars.ivy=/tmp/.ivy2"
+      - --conf
+      - "spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension"
+      - --conf
+      - "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog"
+      - /app/ingestion/streaming/archive_cdc.py
   kafka:
     image: apache/kafka:3.9.1
     environment:
@@ -70,7 +107,7 @@ services:
     environment:
       POSTGRES_DB: aerowatch
       POSTGRES_USER: aerowatch
-      POSTGRES_PASSWORD: aerowatch_local_dev
+      POSTGRES_PASSWORD: "${AEROWATCH_POSTGRES_PASSWORD:?Define AEROWATCH_POSTGRES_PASSWORD in .env}"
     command: ["postgres", "-c", "wal_level=logical"]
 
   
@@ -96,7 +133,17 @@ services:
     command: jobmanager
     ports:
       - "127.0.0.1:8081:8081"
+    volumes:
+      - ./checkpoints/flink:/opt/flink/state
     environment:
+      AEROWATCH_RAW_TOPIC: "${AEROWATCH_RAW_TOPIC:-opensky.states.raw}"
+      AEROWATCH_RULES_TOPIC: "${AEROWATCH_RULES_TOPIC:-aerowatch.public.alert_rules}"
+      AEROWATCH_OUTPUT_PREFIX: "${AEROWATCH_OUTPUT_PREFIX:-aviation}"
+      AEROWATCH_FLINK_GROUP: "${AEROWATCH_FLINK_GROUP:-aerowatch-flink-v2}"
+      AEROWATCH_INPUT_ORIGIN: "${AEROWATCH_INPUT_ORIGIN:-raw_topic}"
+      AEROWATCH_RAW_OFFSET: "${AEROWATCH_RAW_OFFSET:-latest}"
+      AEROWATCH_WATERMARK_SECONDS: "${AEROWATCH_WATERMARK_SECONDS:-30}"
+      AEROWATCH_FLINK_CHECKPOINT_DIR: "${AEROWATCH_FLINK_CHECKPOINT_DIR:-file:///opt/flink/state/production}"
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: flink-jobmanager
 
@@ -105,6 +152,8 @@ services:
     command: taskmanager
     depends_on:
       - flink-jobmanager
+    volumes:
+      - ./checkpoints/flink:/opt/flink/state
     environment:
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: flink-jobmanager

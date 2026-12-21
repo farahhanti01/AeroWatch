@@ -1,0 +1,4 @@
+﻿services:
+  spark-flink-results:
+    volumes:
+      - ./data/raw/recette-ivy:/tmp/.ivy2

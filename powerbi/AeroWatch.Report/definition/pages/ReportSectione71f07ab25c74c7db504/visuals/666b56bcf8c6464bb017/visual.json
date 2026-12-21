@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "666b56bcf8c6464bb017",
+  "position": {
+    "x": 890,
+    "y": 180,
+    "z": 6000,
+    "width": 530,
+    "height": 680,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_quality"
+                    }
+                  },
+                  "Property": "dataset"
+                }
+              },
+              "queryRef": "sprint3_quality.dataset",
+              "nativeQueryRef": "dataset"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_quality"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "sprint3_quality.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_quality"
+                    }
+                  },
+                  "Property": "rows"
+                }
+              },
+              "queryRef": "sprint3_quality.rows",
+              "nativeQueryRef": "rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_quality"
+                    }
+                  },
+                  "Property": "checks"
+                }
+              },
+              "queryRef": "sprint3_quality.checks",
+              "nativeQueryRef": "checks"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sprint3_quality"
+                    }
+                  },
+                  "Property": "passed"
+                }
+              },
+              "queryRef": "sprint3_quality.passed",
+              "nativeQueryRef": "passed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Great Expectations'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

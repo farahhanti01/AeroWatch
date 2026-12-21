@@ -1,0 +1,15 @@
+{
+  "source": "Gold fact_flight_observation.csv and validated operations exports",
+  "latest_stream_utc": "2026-12-17T22:58:16.000Z",
+  "metrics": {
+    "Positions": 267368,
+    "Appareils distincts": 2349,
+    "Historique": 267280,
+    "Streaming": 88,
+    "Alertes Flink": 21,
+    "METAR": 5299,
+    "Aéroports": 86581
+  },
+  "days": 32,
+  "regions": 32
+}

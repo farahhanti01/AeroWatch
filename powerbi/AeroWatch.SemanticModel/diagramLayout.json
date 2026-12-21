@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 854.93239011956348,
+            "y": 693.24205051286867
+          },
+          "nodeIndex": "air_traffic_cube",
+          "nodeLineageTag": "26b8ca17-ab6b-4fbe-90e0-c21ee08530e6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1138.9323901195635,
+            "y": 693.24205051286867
+          },
+          "nodeIndex": "air_traffic_grouping_sets",
+          "nodeLineageTag": "fef5cd29-f72f-4ff5-a22a-1620e1c6544b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1422.9323901195635,
+            "y": 693.24205051286867
+          },
+          "nodeIndex": "air_traffic_rollup",
+          "nodeLineageTag": "eacd1f51-e21e-4626-98af-304142adbe9d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620.93239011956348,
+            "y": 1172.4074699907565
+          },
+          "nodeIndex": "dim_aircraft",
+          "nodeLineageTag": "7d03c25e-001e-4355-91cd-ccec4ee0d527",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 1336.4841010257371
+          },
+          "nodeIndex": "dim_airport",
+          "nodeLineageTag": "1807dc4e-4b96-4204-a852-97cfea5fc46b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 60.387927982173323,
+            "y": 147.81124029016769
+          },
+          "nodeIndex": "dim_region",
+          "nodeLineageTag": "3f84ea6a-1ae8-4259-b51e-229d483ce240",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 345.4306038929596,
+            "y": 275.56971669425229
+          },
+          "nodeIndex": "dim_time",
+          "nodeLineageTag": "1b9c59c7-4c72-4d50-9b38-997a3ccaeb0e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 501.4629721014486,
+            "y": -50
+          },
+          "nodeIndex": "fact_air_traffic_hourly",
+          "nodeLineageTag": "eff79d5b-1a68-438f-92a3-ea9dd8218669",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 115.08051909540029,
+            "y": 629.26102825404109
+          },
+          "nodeIndex": "fact_flight_anomalies",
+          "nodeLineageTag": "ae2ea822-e587-42cb-9483-e69bfd3d10a8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 333.93894028008856,
+            "y": 982.834869071021
+          },
+          "nodeIndex": "fact_flight_observation",
+          "nodeLineageTag": "eb3b3f6c-f638-4c12-8924-e31ee08211ec",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1706.9323901195635,
+            "y": 693.24205051286867
+          },
+          "nodeIndex": "fact_flink_windows",
+          "nodeLineageTag": "5cd9ba35-c3b6-4e6a-8a1b-34af87bff88a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1990.9323901195635,
+            "y": 693.24205051286867
+          },
+          "nodeIndex": "sprint3_metar",
+          "nodeLineageTag": "ab231e3c-ad35-48f4-bb93-f3be0de883a6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2274.9323901195635,
+            "y": 731.24205051286867
+          },
+          "nodeIndex": "sprint3_quality",
+          "nodeLineageTag": "82419011-fa02-43b0-9281-37f06bc8f5ec",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

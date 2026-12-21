@@ -1,0 +1,26 @@
+[
+  {
+    "account": "aerowatch",
+    "credential_variable": "AEROWATCH_POSTGRES_PASSWORD",
+    "login_success": true,
+    "expected": true,
+    "pass": true,
+    "category": "accepted"
+  },
+  {
+    "account": "aerowatch_cdc",
+    "credential_variable": "AEROWATCH_CDC_PASSWORD",
+    "login_success": true,
+    "expected": true,
+    "pass": true,
+    "category": "accepted"
+  },
+  {
+    "account": "aerowatch",
+    "credential_variable": "AEROWATCH_PREVIOUS_POSTGRES_PASSWORD",
+    "login_success": false,
+    "expected": false,
+    "pass": true,
+    "category": "authentication rejected"
+  }
+]

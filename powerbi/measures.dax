@@ -1,0 +1,35 @@
+Positions = COUNTROWS(fact_flight_observation)
+
+Appareils distincts = DISTINCTCOUNT(fact_flight_observation[icao24])
+
+Historique = CALCULATE([Positions],fact_flight_observation[source]="historique")
+
+Streaming = CALCULATE([Positions],fact_flight_observation[source]="flux")
+
+Vitesse moyenne m/s = AVERAGE(fact_flight_observation[vitesse_m_s])
+
+Positions météo = COUNT(fact_flight_observation[weather_age_s])
+
+Couverture météo = DIVIDE([Positions météo],[Positions])
+
+Couverture météo flux = DIVIDE(CALCULATE([Positions météo],fact_flight_observation[source]="flux"),[Streaming])
+
+Positions aéroport = COUNT(fact_flight_observation[airport_id])
+
+Alertes Flink = CALCULATE(COUNTROWS(fact_flight_anomalies),fact_flight_anomalies[anomaly_type]="FLINK_SPEED")
+
+Segments notés = CALCULATE(COUNTROWS(fact_flight_anomalies),fact_flight_anomalies[anomaly_type]="ML_ATYPICALITY")
+
+Score moyen = AVERAGE(fact_flight_anomalies[score_atypicite])
+
+Aéroports référencés = COUNTROWS(dim_airport)
+
+Rapports METAR = COUNTROWS(sprint3_metar)
+
+Contrôles qualité réussis = SUM(sprint3_quality[passed])
+
+Positions cube détaillé = CALCULATE(SUM(air_traffic_cube[position_count]),air_traffic_cube[grouping_mask]=0)
+
+Distincts cube cellule = IF(HASONEVALUE(air_traffic_cube[grouping_mask]) && COUNTROWS(air_traffic_cube)=1,MAX(air_traffic_cube[distinct_aircraft]))
+
+Positions fenêtre 5 min = CALCULATE(SUM(fact_flink_windows[position_count]),fact_flink_windows[window_minutes]=5)

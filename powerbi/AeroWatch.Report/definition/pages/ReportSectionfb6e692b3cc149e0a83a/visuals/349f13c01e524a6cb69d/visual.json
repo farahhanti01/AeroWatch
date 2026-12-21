@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "349f13c01e524a6cb69d",
+  "position": {
+    "x": 20,
+    "y": 180,
+    "z": 4000,
+    "width": 900,
+    "height": 680,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "air_traffic_cube"
+                    }
+                  },
+                  "Property": "grouping_mask"
+                }
+              },
+              "queryRef": "air_traffic_cube.grouping_mask",
+              "nativeQueryRef": "grouping_mask"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "air_traffic_cube"
+                    }
+                  },
+                  "Property": "jour_utc"
+                }
+              },
+              "queryRef": "air_traffic_cube.jour_utc",
+              "nativeQueryRef": "jour_utc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "air_traffic_cube"
+                    }
+                  },
+                  "Property": "region_id"
+                }
+              },
+              "queryRef": "air_traffic_cube.region_id",
+              "nativeQueryRef": "region_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "air_traffic_cube"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "air_traffic_cube.source",
+              "nativeQueryRef": "source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "air_traffic_cube"
+                    }
+                  },
+                  "Property": "position_count"
+                }
+              },
+              "queryRef": "air_traffic_cube.position_count",
+              "nativeQueryRef": "position_count"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "air_traffic_cube"
+                    }
+                  },
+                  "Property": "distinct_aircraft"
+                }
+              },
+              "queryRef": "air_traffic_cube.distinct_aircraft",
+              "nativeQueryRef": "distinct_aircraft"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cellules cube'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

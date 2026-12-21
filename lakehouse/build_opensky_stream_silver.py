@@ -1,3 +1,4 @@
+from quality_gate import publish_validated
 from pyspark.sql import functions as F
 from pathlib import Path
 from pyspark.sql import SparkSession
@@ -48,12 +49,11 @@ try:
     silver = controle.filter(F.col("motif_rejet").isNull()).drop("motif_rejet")
     rejets = controle.filter(F.col("motif_rejet").isNotNull())
 
-    silver.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(
-        "/app/data/delta/silver/opensky_stream"
-    )
     rejets.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(
         "/app/data/delta/quarantine/opensky_stream"
     )
+    publish_validated(silver, "opensky_stream", "/app/data/delta/silver/opensky_stream")
+
 
     print(f"Observations valides : {silver.count()}")
     nombre_rejets = rejets.count()

@@ -1,0 +1,19 @@
+{
+  "run_id": "8e15b36b4733487e94785606b7aa7d69",
+  "total": 253727,
+  "complete": 55,
+  "delta_version": 7,
+  "train": 43,
+  "test": 7,
+  "status": "TRAINED",
+  "k": 2,
+  "test_groups": 1,
+  "reload_equal": true,
+  "train_silhouettes": {
+    "2": 0.6911707827065158,
+    "3": 0.6375991750290002,
+    "4": 0.6387689896944607
+  },
+  "test_silhouette": null,
+  "scored": 7
+}

@@ -1,0 +1,14 @@
+﻿EVALUATE
+ROW(
+    "Positions", [Positions],
+    "Appareils", [Appareils distincts],
+    "Historique", [Historique],
+    "Flux", [Streaming],
+    "Alertes", [Alertes Flink],
+    "METAR", [Rapports METAR],
+    "Aeroports", [Aéroports référencés],
+    "Qualite", [Contrôles qualité réussis],
+    "Meteo", [Positions météo],
+    "Segments", [Segments notés],
+    "Cube", [Positions cube détaillé]
+)

@@ -1,0 +1,865 @@
+[
+  {
+    "scenario": "total observations and global distinct",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        },
+        {
+          "field": "aircraft",
+          "agg": "distinct"
+        }
+      ]
+    },
+    "result_rows": 1,
+    "sample": [
+      {
+        "m0": 267368,
+        "m1": 2349,
+        "row_count": 267368
+      }
+    ],
+    "sql_ms": 27.6,
+    "prepare_ms": 90.1
+  },
+  {
+    "scenario": "source multiple measures",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "source"
+      ],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        },
+        {
+          "field": "aircraft",
+          "agg": "distinct"
+        }
+      ]
+    },
+    "result_rows": 2,
+    "sample": [
+      {
+        "source": "historique",
+        "m0": 267280,
+        "m1": 2317,
+        "row_count": 267280
+      },
+      {
+        "source": "flux",
+        "m0": 88,
+        "m1": 33,
+        "row_count": 88
+      }
+    ],
+    "sql_ms": 36.0,
+    "prepare_ms": 75.5
+  },
+  {
+    "scenario": "source region date",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "region"
+      ],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "source": "flux",
+        "region": "33:-8"
+      },
+      "start": "2026-12-17",
+      "end": "2026-12-17"
+    },
+    "result_rows": 1,
+    "sample": [
+      {
+        "region": "33:-8",
+        "m0": 6,
+        "row_count": 6
+      }
+    ],
+    "sql_ms": 38.0,
+    "prepare_ms": 82.8
+  },
+  {
+    "scenario": "observed daily groups",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "source",
+        "day"
+      ],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "limit": 500
+    },
+    "result_rows": 32,
+    "sample": [
+      {
+        "source": "historique",
+        "day": "2019-07-03",
+        "m0": 11580,
+        "row_count": 11580
+      },
+      {
+        "source": "historique",
+        "day": "2019-07-07",
+        "m0": 10840,
+        "row_count": 10840
+      },
+      {
+        "source": "historique",
+        "day": "2019-07-10",
+        "m0": 10120,
+        "row_count": 10120
+      },
+      {
+        "source": "historique",
+        "day": "2019-07-09",
+        "m0": 9920,
+        "row_count": 9920
+      }
+    ],
+    "sql_ms": 48.3,
+    "prepare_ms": 70.1
+  },
+  {
+    "scenario": "moving average and lag",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "source",
+        "day"
+      ],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "analysis": "rolling",
+      "limit": 500
+    },
+    "result_rows": 32,
+    "sample": [
+      {
+        "source": "flux",
+        "day": "2026-12-17",
+        "m0": 88,
+        "row_count": 88,
+        "moving_avg": 88.0,
+        "previous_observed_day": null
+      },
+      {
+        "source": "historique",
+        "day": "2019-07-01",
+        "m0": 9180,
+        "row_count": 9180,
+        "moving_avg": 9180.0,
+        "previous_observed_day": null
+      },
+      {
+        "source": "historique",
+        "day": "2019-07-02",
+        "m0": 9060,
+        "row_count": 9060,
+        "moving_avg": 9120.0,
+        "previous_observed_day": 9180
+      },
+      {
+        "source": "historique",
+        "day": "2019-07-03",
+        "m0": 11580,
+        "row_count": 11580,
+        "moving_avg": 9940.0,
+        "previous_observed_day": 9060
+      }
+    ],
+    "sql_ms": 60.2,
+    "prepare_ms": 76.5
+  },
+  {
+    "scenario": "historical measured speed missing",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "speed",
+          "agg": "avg"
+        },
+        {
+          "field": "altitude",
+          "agg": "avg"
+        }
+      ],
+      "filters": {
+        "source": "historique"
+      }
+    },
+    "result_rows": 1,
+    "sample": [
+      {
+        "m0": null,
+        "n0": 0,
+        "m1": null,
+        "n1": 0,
+        "row_count": 267280
+      }
+    ],
+    "sql_ms": 48.8,
+    "prepare_ms": 116.5
+  },
+  {
+    "scenario": "speed percentiles",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "speed",
+          "agg": "p50"
+        },
+        {
+          "field": "speed",
+          "agg": "p95"
+        },
+        {
+          "field": "speed",
+          "agg": "p99"
+        }
+      ],
+      "filters": {
+        "source": "flux"
+      }
+    },
+    "result_rows": 1,
+    "sample": [
+      {
+        "m0": 229.255,
+        "n0": 88,
+        "m1": 278.0605,
+        "n1": 88,
+        "m2": 291.82059999999996,
+        "n2": 88,
+        "row_count": 88
+      }
+    ],
+    "sql_ms": 27.7,
+    "prepare_ms": 85.3
+  },
+  {
+    "scenario": "coverage denominators",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "source"
+      ],
+      "measures": [
+        {
+          "field": "weather_matches",
+          "agg": "rate"
+        },
+        {
+          "field": "airport_matches",
+          "agg": "rate"
+        }
+      ]
+    },
+    "result_rows": 2,
+    "sample": [
+      {
+        "source": "flux",
+        "m0": 65.9090909090909,
+        "matched0": 58,
+        "n0": 88,
+        "m1": 48.86363636363637,
+        "matched1": 43,
+        "n1": 88,
+        "row_count": 88
+      },
+      {
+        "source": "historique",
+        "m0": 0.0,
+        "matched0": 0,
+        "n0": 267280,
+        "m1": 100.0,
+        "matched1": 267280,
+        "n1": 267280,
+        "row_count": 267280
+      }
+    ],
+    "sql_ms": 41.2,
+    "prepare_ms": 89.8
+  },
+  {
+    "scenario": "bound injection no matches",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "region": "33:-8' OR 1=1 --"
+      }
+    },
+    "result_rows": 1,
+    "sample": [
+      {
+        "m0": 0,
+        "row_count": 0
+      }
+    ],
+    "sql_ms": 19.1,
+    "prepare_ms": 84.1
+  },
+  {
+    "scenario": "visible values histogram",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "speed_bin"
+      ],
+      "measures": [
+        {
+          "field": "speed",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "source": "flux"
+      }
+    },
+    "result_rows": 9,
+    "sample": [
+      {
+        "speed_bin": 225.0,
+        "m0": 29,
+        "row_count": 29
+      },
+      {
+        "speed_bin": 200.0,
+        "m0": 24,
+        "row_count": 24
+      },
+      {
+        "speed_bin": 250.0,
+        "m0": 15,
+        "row_count": 15
+      },
+      {
+        "speed_bin": 275.0,
+        "m0": 7,
+        "row_count": 7
+      }
+    ],
+    "sql_ms": 23.7,
+    "prepare_ms": 90.2
+  },
+  {
+    "scenario": "compatible periods",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "source": "historique"
+      },
+      "analysis": "compare",
+      "start": "2019-07-01",
+      "end": "2019-07-07",
+      "compareStart": "2019-07-08",
+      "compareEnd": "2019-07-14"
+    },
+    "result_rows": 2,
+    "sample": [
+      {
+        "period": "Période A",
+        "m0": 66540,
+        "observed_days": 7,
+        "row_count": 66540
+      },
+      {
+        "period": "Période B",
+        "m0": 60620,
+        "observed_days": 7,
+        "row_count": 60620
+      }
+    ],
+    "sql_ms": 84.1,
+    "prepare_ms": 76.4
+  },
+  {
+    "scenario": "Flink alert distribution",
+    "status": "PASS",
+    "query": {
+      "dataset": "anomalies",
+      "dimensions": [
+        "region"
+      ],
+      "measures": [
+        {
+          "field": "events",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "type": "FLINK_SPEED"
+      }
+    },
+    "result_rows": 11,
+    "sample": [
+      {
+        "region": "33:-6",
+        "m0": 4,
+        "row_count": 4
+      },
+      {
+        "region": "35:-12",
+        "m0": 4,
+        "row_count": 4
+      },
+      {
+        "region": "35:-11",
+        "m0": 3,
+        "row_count": 3
+      },
+      {
+        "region": "34:-5",
+        "m0": 3,
+        "row_count": 3
+      }
+    ],
+    "sql_ms": 44.4,
+    "prepare_ms": 100.6
+  },
+  {
+    "scenario": "historical cluster quartiles",
+    "status": "PASS",
+    "query": {
+      "dataset": "history_scores",
+      "dimensions": [
+        "cluster"
+      ],
+      "measures": [
+        {
+          "field": "score",
+          "agg": "min"
+        },
+        {
+          "field": "score",
+          "agg": "p25"
+        },
+        {
+          "field": "score",
+          "agg": "p50"
+        },
+        {
+          "field": "score",
+          "agg": "p75"
+        },
+        {
+          "field": "score",
+          "agg": "max"
+        }
+      ]
+    },
+    "result_rows": 4,
+    "sample": [
+      {
+        "cluster": 3,
+        "m0": 1.8336540494048201,
+        "n0": 2094,
+        "m1": 3.5328133432398663,
+        "n1": 2094,
+        "m2": 4.0439113292003075,
+        "n2": 2094,
+        "m3": 4.89052845354939,
+        "n3": 2094,
+        "m4": 20.044832506309213,
+        "n4": 2094,
+        "row_count": 2094
+      },
+      {
+        "cluster": 2,
+        "m0": 1.233162158957727,
+        "n0": 11215,
+        "m1": 1.7956260992599224,
+        "n1": 11215,
+        "m2": 1.9760354344256121,
+        "n2": 11215,
+        "m3": 2.4344181075155165,
+        "n3": 11215,
+        "m4": 9.473831380169775,
+        "n4": 11215,
+        "row_count": 11215
+      },
+      {
+        "cluster": 0,
+        "m0": 0.25786656713893363,
+        "n0": 19154,
+        "m1": 0.8534480425966168,
+        "n1": 19154,
+        "m2": 1.2070278948997446,
+        "n2": 19154,
+        "m3": 1.625582283503328,
+        "n3": 19154,
+        "m4": 14.679899527017225,
+        "n4": 19154,
+        "row_count": 19154
+      },
+      {
+        "cluster": 1,
+        "m0": 0.21184327718498133,
+        "n0": 16805,
+        "m1": 0.7490538314388241,
+        "n1": 16805,
+        "m2": 1.0282548977949535,
+        "n2": 16805,
+        "m3": 1.444845761136972,
+        "n3": 16805,
+        "m4": 8.621962806227927,
+        "n4": 16805,
+        "row_count": 16805
+      }
+    ],
+    "sql_ms": 16.6,
+    "prepare_ms": 148.5
+  },
+  {
+    "scenario": "one window grain",
+    "status": "PASS",
+    "query": {
+      "dataset": "windows",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "windows",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "window": "5"
+      }
+    },
+    "result_rows": 1,
+    "sample": [
+      {
+        "m0": 55,
+        "row_count": 55
+      }
+    ],
+    "sql_ms": 6.4,
+    "prepare_ms": 25.5
+  },
+  {
+    "scenario": "ranking hours",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "hour_of_day"
+      ],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "source": "historique"
+      },
+      "analysis": "rank",
+      "limit": 24
+    },
+    "result_rows": 23,
+    "sample": [
+      {
+        "hour_of_day": 12,
+        "m0": 20240,
+        "row_count": 20240,
+        "rank": 1
+      },
+      {
+        "hour_of_day": 8,
+        "m0": 19119,
+        "row_count": 19119,
+        "rank": 2
+      },
+      {
+        "hour_of_day": 9,
+        "m0": 18220,
+        "row_count": 18220,
+        "rank": 3
+      },
+      {
+        "hour_of_day": 13,
+        "m0": 17281,
+        "row_count": 17281,
+        "rank": 4
+      }
+    ],
+    "sql_ms": 44.5,
+    "prepare_ms": 69.1
+  },
+  {
+    "scenario": "ranking regions",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "region"
+      ],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "source": "historique"
+      },
+      "analysis": "rank",
+      "limit": 15
+    },
+    "result_rows": 9,
+    "sample": [
+      {
+        "region": "50:8",
+        "m0": 59650,
+        "row_count": 59650,
+        "rank": 1
+      },
+      {
+        "region": "50:7",
+        "m0": 45480,
+        "row_count": 45480,
+        "rank": 2
+      },
+      {
+        "region": "51:6",
+        "m0": 42702,
+        "row_count": 42702,
+        "rank": 3
+      },
+      {
+        "region": "51:7",
+        "m0": 38428,
+        "row_count": 38428,
+        "rank": 4
+      }
+    ],
+    "sql_ms": 51.0,
+    "prepare_ms": 76.5
+  },
+  {
+    "scenario": "altitude histogram",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "altitude_bin"
+      ],
+      "measures": [
+        {
+          "field": "altitude",
+          "agg": "count"
+        }
+      ],
+      "filters": {
+        "source": "flux"
+      }
+    },
+    "result_rows": 13,
+    "sample": [
+      {
+        "altitude_bin": 11000.0,
+        "m0": 50,
+        "row_count": 50
+      },
+      {
+        "altitude_bin": 10000.0,
+        "m0": 18,
+        "row_count": 18
+      },
+      {
+        "altitude_bin": 12000.0,
+        "m0": 4,
+        "row_count": 4
+      },
+      {
+        "altitude_bin": 9000.0,
+        "m0": 3,
+        "row_count": 3
+      }
+    ],
+    "sql_ms": 31.5,
+    "prepare_ms": 73.6
+  },
+  {
+    "scenario": "stream score histogram",
+    "status": "PASS",
+    "query": {
+      "dataset": "stream_scores",
+      "dimensions": [
+        "score_bin"
+      ],
+      "measures": [
+        {
+          "field": "segments",
+          "agg": "count"
+        }
+      ]
+    },
+    "result_rows": 3,
+    "sample": [
+      {
+        "score_bin": 0.5,
+        "m0": 5,
+        "row_count": 5
+      },
+      {
+        "score_bin": 1.0,
+        "m0": 1,
+        "row_count": 1
+      },
+      {
+        "score_bin": 2.0,
+        "m0": 1,
+        "row_count": 1
+      }
+    ],
+    "sql_ms": 4.8,
+    "prepare_ms": 78.2
+  },
+  {
+    "scenario": "reject arbitrary dataset",
+    "status": "PASS",
+    "query": {
+      "dataset": "read_parquet('secret')",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ]
+    },
+    "expected_rejection": true
+  },
+  {
+    "scenario": "reject arbitrary dimension",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [
+        "source;DROP TABLE foo"
+      ],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ]
+    },
+    "expected_rejection": true
+  },
+  {
+    "scenario": "reject SQL property",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "sql": "DROP TABLE foo"
+    },
+    "expected_rejection": true
+  },
+  {
+    "scenario": "reject non-additive sum",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "aircraft",
+          "agg": "sum"
+        }
+      ]
+    },
+    "expected_rejection": true
+  },
+  {
+    "scenario": "reject mixed windows",
+    "status": "PASS",
+    "query": {
+      "dataset": "windows",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "windows",
+          "agg": "count"
+        }
+      ]
+    },
+    "expected_rejection": true
+  },
+  {
+    "scenario": "reject limit",
+    "status": "PASS",
+    "query": {
+      "dataset": "observations",
+      "dimensions": [],
+      "measures": [
+        {
+          "field": "positions",
+          "agg": "count"
+        }
+      ],
+      "limit": 501
+    },
+    "expected_rejection": true
+  }
+]
